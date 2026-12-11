@@ -130,6 +130,32 @@
   .detective-conclusion-paragraph{font-size:18px;line-height:1.9;font-weight:750;letter-spacing:.01em}
   .detective-conclusion-note{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.65}
   .detective-route-card p+p{margin-top:10px}
+  .detective-map-panel{margin-top:18px;padding:22px;border:1px solid var(--line);border-radius:14px;background:#fffaf7}
+  .detective-map-core{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:12px;background:var(--teal-soft)}
+  .detective-money-node{flex:0 0 auto;padding:12px 24px;border-radius:999px;background:var(--coral-soft);color:var(--coral);font-size:22px;font-weight:950}
+  .detective-map-core p{margin:0;color:var(--ink);font-size:15px;line-height:1.65}
+  .detective-map-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+  .detective-map-group{padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+  .detective-map-group:hover,.detective-map-group.active{border-color:var(--teal);box-shadow:0 8px 20px rgba(24,91,86,.08);transform:translateY(-2px)}
+  .detective-map-group h3{font-size:17px;color:var(--ink)}
+  .detective-map-group p{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.55}
+  .detective-map-group .detective-map-chain{margin-top:10px;color:var(--teal);font-size:12px;font-weight:850;line-height:1.5}
+  .detective-case-picker{margin-top:17px;padding-top:17px;border-top:1px solid var(--line)}
+  .detective-case-picker[hidden],#detectiveWorkspace[hidden]{display:none}
+  .detective-case-picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .detective-map-label{color:var(--coral);font-size:12px;font-weight:900}
+  .detective-case-picker-head h2{margin-top:4px;font-size:22px}
+  .detective-case-picker-head p{margin-top:5px;color:var(--muted);font-size:13px;line-height:1.5}
+  .detective-case-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+  .detective-case-card{display:flex;flex-direction:column;align-items:flex-start;min-height:156px;padding:14px;border:1px solid var(--line);border-radius:11px;background:#fff;text-align:left}
+  .detective-case-card h3{font-size:16px;line-height:1.4}
+  .detective-case-card p{margin-top:7px;color:var(--muted);font-size:12px;line-height:1.55}
+  .detective-case-card .detective-case-chain{margin-top:8px;color:var(--teal);font-size:12px;font-weight:850;line-height:1.5}
+  .detective-case-card button{margin-top:auto;padding:8px 11px;border-radius:8px;font-size:12px;font-weight:850}
+  .detective-case-card button[disabled]{opacity:.52;cursor:default}
+  .detective-case-notice{margin-top:12px;padding:11px 12px;border-left:4px solid var(--coral);border-radius:0 8px 8px 0;background:var(--coral-soft);color:var(--ink);font-size:13px;line-height:1.55}
+  .detective-return-map{margin-top:14px}
+  @media(max-width:760px){.detective-map-core{display:block}.detective-money-node{display:inline-block;margin-bottom:9px}.detective-map-groups,.detective-case-cards{grid-template-columns:1fr}.detective-case-picker-head{display:block}.detective-case-picker-head button{margin-top:12px}}
 </style>
 </head>
 <body>
@@ -172,7 +198,7 @@
             <div class="side-children" aria-label="作文段落训练">
               <button class="side-child" data-view="paragraph" data-nav-child="paragraph" data-nav-key="feedback" type="button">观点成段训练一<span>形成观点的证据链</span></button>
               <button class="side-child" data-view="paragraph" data-nav-child="paragraph" data-nav-key="causal" type="button">观点成段训练二<span>拆解事情、影响和结果</span></button>
-              <button class="side-child" data-view="paragraph" data-nav-child="paragraph" data-nav-key="detective" type="button">观点成段训练三<span>像侦探一样探索观点关系</span></button>
+              <button class="side-child" data-view="paragraph" data-nav-child="paragraph" data-nav-key="detective" type="button">观点关系地图<span>从金钱出发探索观点关系</span></button>
             </div>
           </div>
         </nav>
@@ -401,9 +427,19 @@
     </section>
     <section class="detective-module" id="detectiveModule" hidden aria-labelledby="detectiveTitle">
       <div class="detective-header">
-        <div><div class="detective-kicker">四 · 作文段落训练</div><h1 id="detectiveTitle">观点成段训练三：观点侦探</h1><p>选择线索，追踪观点之间的关系，最后形成自己的结论。</p></div>
+        <div><div class="detective-kicker">四 · 作文段落训练</div><h1 id="detectiveTitle">观点关系地图</h1><p>先看整体关系，再选择一个案件调查，最后形成完整、有说服力的段落。</p></div>
         <div class="detective-count" id="detectiveProgress">尚未开始调查</div>
       </div>
+      <section class="detective-map-panel" id="detectiveMapPanel">
+        <div class="detective-map-core"><div class="detective-money-node">金钱</div><p>所有案件都从“金钱”出发，调查财富如何创造、扩大，以及增长之后带来的问题。</p></div>
+        <div class="detective-map-groups" id="detectiveMapGroups"></div>
+        <section class="detective-case-picker" id="detectiveCasePicker" hidden>
+          <div class="detective-case-picker-head"><div><div class="detective-map-label" id="detectiveMapGroupLabel">案件分类</div><h2 id="detectiveMapGroupTitle"></h2><p id="detectiveMapGroupCopy"></p></div><button class="secondary" id="detectiveMapBack" type="button">← 返回三类关系</button></div>
+          <div class="detective-case-cards" id="detectiveCaseCards"></div>
+          <div class="detective-case-notice" id="detectiveCaseNotice" hidden></div>
+        </section>
+      </section>
+      <div id="detectiveWorkspace" hidden>
       <section class="detective-case">
         <div class="detective-case-label">案件</div>
         <h2>科技发展一定会带来更多财富吗？</h2>
@@ -443,6 +479,8 @@
           <div id="detectiveFileRoutes"></div>
         </div>
       </section>
+      <button class="secondary detective-return-map" id="detectiveReturnMap" type="button">← 返回观点关系地图</button>
+      </div>
     </section>
       </div>
     </div>
@@ -867,6 +905,30 @@ const finalNounSentence=(item,value)=>{const text=String(value||'').trim();if(it
     const chooseDetectiveOption=index=>{const route=detectiveCurrentRoute();const step=route.steps[detectiveStep];if(index!==step.correct){$('detectiveFeedback').hidden=false;$('detectiveFeedback').className='detective-feedback warn';$('detectiveFeedback').textContent='这条线索还没有接上当前调查。先追踪“具体发生了什么”，再继续往下。';return}detectiveSelected[detectiveStep]=index;detectivePath.push(step.next);const feedbackText=`发现了新线索。${step.reason}`;detectiveStep+=1;if(detectiveStep>=route.steps.length){detectiveCompleted=true;$('detectiveConclusionTitle').textContent=`${route.label} · 调查结论`;$('detectiveConclusionPath').textContent=detectivePath.join(' → ');$('detectiveConclusionParagraph').textContent=route.paragraph;$('detectiveConclusion').hidden=false}renderDetective();$('detectiveFeedback').hidden=false;$('detectiveFeedback').className='detective-feedback';$('detectiveFeedback').textContent=feedbackText;persistPageState()};
     const resetDetective=()=>{detectiveRouteKey='';detectiveStep=0;detectivePath=['金钱'];detectiveSelected=[];detectiveStarted=false;detectiveCompleted=false;$('detectiveConclusion').hidden=true;renderDetective();persistPageState();window.scrollTo({top:0,behavior:'smooth'})};
     renderDetectiveFile();
+    let detectiveMapGroup='';
+    const detectiveMapGroups=[
+      {key:'create',label:'创造财富',copy:'调查财富怎样被创造出来。',chain:'行动 → 效率或能力 → 收入或利润',cases:[
+        {key:'tech',title:'科技发展一定会带来更多财富吗？',chain:'科技 → 效率 → 成本 → 利润',open:true},
+        {title:'教育和技能培训一定能提高收入吗？',chain:'教育 → 技能 → 工作机会 → 收入'},
+        {title:'延长工作时间一定能增加收入吗？',chain:'时间 → 产出 → 收入 → 健康代价'}
+      ]},
+      {key:'expand',label:'扩大财富',copy:'调查财富怎样通过市场、人口和消费继续扩大。',chain:'市场或需求 → 生产扩大 → 就业和利润',cases:[
+        {title:'全球化一定能让所有地区更富裕吗？',chain:'全球市场 → 贸易 → 规模 → 财富'},
+        {title:'城市化一定能促进经济发展吗？',chain:'人口集中 → 产业集中 → 工作机会 → 发展'},
+        {title:'广告和消费一定能推动经济增长吗？',chain:'广告 → 需求 → 生产 → 就业和利润'}
+      ]},
+      {key:'balance',label:'代价与平衡',copy:'调查财富增长之后带来的问题，以及可能的解决办法。',chain:'财富增长 → 新问题 → 配套办法 → 更持久的发展',cases:[
+        {title:'资源开发一定能带来长期发展吗？',chain:'资源开发 → 收入和就业 → 环境代价'},
+        {title:'经济增长一定能改善所有人的生活吗？',chain:'财富增加 → 公共服务 → 分配差距'},
+        {title:'环境保护会阻碍经济发展吗？',chain:'环保投入 → 绿色技术 → 长期发展'}
+      ]}
+    ];
+    const renderDetectiveMap=()=>{const group=detectiveMapGroups.find(item=>item.key===detectiveMapGroup);$('detectiveMapGroups').innerHTML=detectiveMapGroups.map(item=>`<button class="detective-map-group ${item.key===detectiveMapGroup?'active':''}" data-detective-map-group="${item.key}" type="button"><h3>${escapeHtml(item.label)}</h3><p>${escapeHtml(item.copy)}</p><div class="detective-map-chain">${escapeHtml(item.chain)}</div></button>`).join('');$('detectiveCasePicker').hidden=!group;if(!group)return;$('detectiveMapGroupLabel').textContent=`关系方向 · ${group.label}`;$('detectiveMapGroupTitle').textContent=group.label;$('detectiveMapGroupCopy').textContent=group.copy;$('detectiveCaseNotice').hidden=true;$('detectiveCaseCards').innerHTML=group.cases.map(item=>`<article class="detective-case-card"><h3>${escapeHtml(item.title)}</h3><p>调查关系</p><div class="detective-case-chain">${escapeHtml(item.chain)}</div><button class="${item.open?'primary':'secondary'}" type="button" ${item.open?'data-detective-case="tech"':'disabled'}>${item.open?'开始调查 →':'后续开放'}</button></article>`).join('')};
+    renderDetectiveMap();
+    $('detectiveMapBack').addEventListener('click',()=>{detectiveMapGroup='';renderDetectiveMap()});
+    $('detectiveReturnMap').addEventListener('click',()=>{resetDetective();$('detectiveWorkspace').hidden=true;$('detectiveMapPanel').hidden=false;detectiveMapGroup='';renderDetectiveMap();window.scrollTo({top:0,behavior:'smooth'})});
+    document.querySelectorAll('[data-nav-key="detective"]').forEach(button=>button.addEventListener('click',()=>{resetDetective();$('detectiveWorkspace').hidden=true;$('detectiveMapPanel').hidden=false;detectiveMapGroup='';renderDetectiveMap();document.querySelector('.top-status span').textContent='观点关系地图'}));
+    document.addEventListener('click',event=>{const groupButton=event.target.closest('[data-detective-map-group]');if(groupButton){detectiveMapGroup=groupButton.dataset.detectiveMapGroup;renderDetectiveMap();return}const caseButton=event.target.closest('[data-detective-case]');if(caseButton){$('detectiveMapPanel').hidden=true;$('detectiveWorkspace').hidden=false;resetDetective();window.scrollTo({top:0,behavior:'smooth'})}});
     $('detectiveFileToggle').addEventListener('click',()=>{detectiveFileOpen=!detectiveFileOpen;$('detectiveFileContent').hidden=!detectiveFileOpen;$('detectiveFileToggle').textContent=detectiveFileOpen?'收起完整案卷':'查看完整案卷';$('detectiveFileToggle').setAttribute('aria-expanded',String(detectiveFileOpen))});
     $('detectiveRestart').addEventListener('click',resetDetective);
     $('detectiveBack').addEventListener('click',()=>{if(!detectiveRouteKey||detectiveStep===0)return;detectiveStep-=1;detectivePath.pop();detectiveSelected.pop();detectiveCompleted=false;$('detectiveConclusion').hidden=true;renderDetective();persistPageState()});
