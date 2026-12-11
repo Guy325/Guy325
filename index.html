@@ -129,7 +129,43 @@
   .detective-conclusion-label{margin-top:16px;color:var(--teal);font-size:14px;font-weight:900;letter-spacing:.02em}
   .detective-conclusion-paragraph{font-size:18px;line-height:1.9;font-weight:750;letter-spacing:.01em}
   .detective-conclusion-note{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.65}
+  .detective-conclusion-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:16px;padding-top:14px;border-top:1px solid #b8ddd6}
+  .detective-conclusion-actions p{flex:1 1 100%;margin:0;color:var(--teal);font-size:14px;font-weight:850;line-height:1.6}
+  .detective-conclusion-actions button{min-height:40px;padding:9px 13px;border-radius:9px;font-size:13px;font-weight:850}
+  .detective-results-summary{margin-top:18px;padding-top:16px;border-top:1px solid #b8ddd6}
+  .detective-results-summary[hidden]{display:none}
+  .detective-results-summary h3{font-size:18px;color:var(--teal)}
+  .detective-results-summary>p{margin-top:5px;color:var(--muted);font-size:13px}
+  .detective-result-card{margin-top:10px;padding:13px;border-radius:10px;background:#fff}
+  .detective-result-card b{color:var(--coral);font-size:13px}
+  .detective-result-card .detective-result-path{margin-top:5px;color:var(--teal);font-size:13px;font-weight:850;line-height:1.6}
+  .detective-result-card p{margin-top:5px;color:var(--ink);font-size:14px;line-height:1.7}
   .detective-route-card p+p{margin-top:10px}
+  .detective-intro{margin-top:18px;padding:24px;border:2px solid #efc1b1;border-radius:15px;background:#fffaf7}
+  .detective-intro[hidden]{display:none}
+  .detective-intro-kicker{color:var(--coral);font-size:14px;font-weight:900}
+  .detective-intro h2{margin-top:5px;color:var(--ink);font-size:26px;line-height:1.35}
+  .detective-intro-lead{max-width:900px;margin-top:8px;color:var(--muted);font-size:15px;line-height:1.75}
+  .detective-intro-orbit{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(76px,auto));grid-template-areas:"person . company" ". center ." "society . government";align-items:center;gap:12px;max-width:760px;margin:20px auto;padding:28px;border-radius:18px;background:var(--teal-soft);overflow:hidden}
+  .detective-intro-orbit:before{content:"";position:absolute;left:50%;top:50%;width:230px;height:230px;border:2px dashed #9bcfc6;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+  .detective-intro-role,.detective-intro-center{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;padding:10px 9px;border-radius:11px;text-align:center}
+  .detective-intro-role{border:1px solid var(--line);background:#fff}
+  .detective-intro-role b{color:var(--ink);font-size:16px}
+  .detective-intro-role span{margin-top:4px;color:var(--muted);font-size:11px;line-height:1.45}
+  .detective-intro-role.person{grid-area:person}.detective-intro-role.company{grid-area:company}.detective-intro-role.society{grid-area:society}.detective-intro-role.government{grid-area:government}
+  .detective-intro-center{position:relative;grid-area:center;min-height:124px;border:0;border-radius:0;background:transparent;box-shadow:none}
+  .detective-core-circle{position:absolute;top:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;width:112px;height:112px;border:3px solid;border-radius:50%;transform:translateY(-50%);z-index:1;text-align:center}
+  .detective-core-circle.money{left:1px;border-color:var(--coral);background:var(--coral-soft)}
+  .detective-core-circle.technology{right:1px;border-color:var(--teal);background:#d9f1ed}
+  .detective-core-circle b{font-size:21px}.detective-core-circle.money b{color:var(--coral)}.detective-core-circle.technology b{color:var(--teal)}
+  .detective-core-circle span{margin-top:2px;color:var(--muted);font-size:10px;font-weight:850;line-height:1.35}
+  .detective-core-overlap{position:absolute;left:50%;top:50%;z-index:2;padding:6px 7px;border:1px solid #d6d0c5;border-radius:8px;background:#fff;color:var(--ink);font-size:10px;font-weight:900;line-height:1.25;text-align:center;transform:translate(-50%,-50%);white-space:nowrap}
+  .detective-intro-note{margin-top:15px;padding:12px 14px;border-left:4px solid var(--coral);border-radius:0 9px 9px 0;background:var(--coral-soft);color:var(--ink);font-size:14px;line-height:1.7}.detective-intro-note b{color:var(--coral)}
+  .detective-intro-method{margin-top:16px;padding:15px;border:1px solid #b9ded7;border-radius:11px;background:#fff}
+  .detective-intro-method-title{color:var(--teal);font-size:15px;font-weight:900}
+  .detective-intro-questions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:11px}.detective-intro-questions span{padding:10px 7px;border-radius:8px;background:var(--teal-soft);color:var(--ink);font-size:13px;font-weight:800;text-align:center}.detective-intro-questions b{display:block;margin-bottom:3px;color:var(--coral);font-size:16px}
+  .detective-intro-example{margin-top:15px;padding:14px;border-radius:11px;background:#fff}.detective-intro-example>div{display:flex;align-items:baseline;gap:9px}.detective-intro-example>div b{color:var(--coral);font-size:14px}.detective-intro-example>div span{color:var(--muted);font-size:12px}.detective-intro-example strong{display:block;margin-top:8px;color:var(--teal);font-size:18px;line-height:1.55}.detective-intro-example p{margin-top:5px;color:var(--muted);font-size:13px;line-height:1.6}
+  .detective-intro-start{margin-top:17px;min-height:43px;padding:10px 15px;border:0;border-radius:9px;color:#fff;font-size:14px;font-weight:900}
   .detective-map-panel{margin-top:18px;padding:22px;border:1px solid var(--line);border-radius:14px;background:#fffaf7}
   .detective-map-core{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:12px;background:var(--teal-soft)}
   .detective-money-node{flex:0 0 auto;padding:12px 24px;border-radius:999px;background:var(--coral-soft);color:var(--coral);font-size:22px;font-weight:950}
@@ -155,7 +191,7 @@
   .detective-case-card button[disabled]{opacity:.52;cursor:default}
   .detective-case-notice{margin-top:12px;padding:11px 12px;border-left:4px solid var(--coral);border-radius:0 8px 8px 0;background:var(--coral-soft);color:var(--ink);font-size:13px;line-height:1.55}
   .detective-return-map{margin-top:14px}
-  @media(max-width:760px){.detective-map-core{display:block}.detective-money-node{display:inline-block;margin-bottom:9px}.detective-map-groups,.detective-case-cards{grid-template-columns:1fr}.detective-case-picker-head{display:block}.detective-case-picker-head button{margin-top:12px}}
+  @media(max-width:760px){.detective-intro{padding:17px}.detective-intro h2{font-size:22px}.detective-intro-orbit{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;grid-template-areas:"center center" "person company" "society government";padding:17px}.detective-intro-orbit:before{width:205px;height:205px}.detective-intro-center{min-height:124px}.detective-core-circle{width:108px;height:108px}.detective-intro-questions{grid-template-columns:repeat(2,minmax(0,1fr))}.detective-intro-questions span:last-child{grid-column:1 / -1}.detective-intro-example>div{display:block}.detective-intro-example>div span{display:block;margin-top:3px}.detective-map-core{display:block}.detective-money-node{display:inline-block;margin-bottom:9px}.detective-map-groups,.detective-case-cards{grid-template-columns:1fr}.detective-case-picker-head{display:block}.detective-case-picker-head button{margin-top:12px}}
 </style>
 </head>
 <body>
@@ -430,8 +466,27 @@
         <div><div class="detective-kicker">四 · 作文段落训练</div><h1 id="detectiveTitle">观点关系地图</h1><p>先看整体关系，再选择一个案件调查，最后形成完整、有说服力的段落。</p></div>
         <div class="detective-count" id="detectiveProgress">尚未开始调查</div>
       </div>
-      <section class="detective-map-panel" id="detectiveMapPanel">
-        <div class="detective-map-core"><div class="detective-money-node">金钱</div><p>所有案件都从“金钱”出发，调查财富如何创造、扩大，以及增长之后带来的问题。</p></div>
+      <section class="detective-intro" id="detectiveIntro">
+        <div class="detective-intro-kicker">先学调查方法</div>
+        <h2>为什么从“金钱 × 科技”入手？</h2>
+        <p class="detective-intro-lead">现代社会的许多变化，都同时涉及资源怎样流动，以及科技怎样改变效率、工作和生活。很多观点表面上在谈教育、环境或工作，背后都可以从这两条主线开始追问。</p>
+        <div class="detective-intro-orbit" aria-label="金钱与科技连接个人、公司、社会和政府">
+          <div class="detective-intro-role person"><b>个人</b><span>收入 · 消费 · 工作机会</span></div>
+          <div class="detective-intro-role company"><b>公司</b><span>成本 · 利润 · 投资</span></div>
+          <div class="detective-intro-center"><div class="detective-core-circle money"><b>金钱</b><span>资源流动</span></div><div class="detective-core-circle technology"><b>科技</b><span>效率与变化</span></div><div class="detective-core-overlap">现代社会<br>的变化</div></div>
+          <div class="detective-intro-role society"><b>社会</b><span>就业 · 差距 · 公共服务</span></div>
+          <div class="detective-intro-role government"><b>政府</b><span>税收 · 规则 · 保障</span></div>
+        </div>
+        <div class="detective-intro-note"><b>这不是说所有问题都等于钱和科技。</b> “金钱 × 科技”只是一个共同入口：金钱帮助我们追踪资源流动，科技帮助我们追踪效率和社会变化，再继续看它们怎样影响人的生活。</div>
+        <div class="detective-intro-method">
+          <div class="detective-intro-method-title">调查一个观点时，按这五个问题走</div>
+          <div class="detective-intro-questions"><span><b>1</b>谁创造？</span><span><b>2</b>流向谁？</span><span><b>3</b>谁得到好处？</span><span><b>4</b>谁承担代价？</span><span><b>5</b>谁来回应？</span></div>
+        </div>
+        <div class="detective-intro-example"><div><b>示范：科技发展</b><span>先追踪一条最基本的关系</span></div><strong>科技 → 效率提高 → 成本降低 → 利润增加</strong><p>再继续调查：个人、公司、社会和政府分别发生了什么变化？这样，观点才会从一句判断变成一条有依据的逻辑链。</p></div>
+        <button class="primary detective-intro-start" id="detectiveIntroStart" type="button">理解了，进入观点关系地图 →</button>
+      </section>
+      <section class="detective-map-panel" id="detectiveMapPanel" hidden>
+        <div class="detective-map-core"><div class="detective-money-node">金钱 × 科技</div><p>许多案件都从“金钱”和“科技”两条主线出发，调查资源如何创造、技术如何改变效率，以及增长之后带来的问题。</p></div>
         <div class="detective-map-groups" id="detectiveMapGroups"></div>
         <section class="detective-case-picker" id="detectiveCasePicker" hidden>
           <div class="detective-case-picker-head"><div><div class="detective-map-label" id="detectiveMapGroupLabel">案件分类</div><h2 id="detectiveMapGroupTitle"></h2><p id="detectiveMapGroupCopy"></p></div><button class="secondary" id="detectiveMapBack" type="button">← 返回三类关系</button></div>
@@ -442,8 +497,8 @@
       <div id="detectiveWorkspace" hidden>
       <section class="detective-case">
         <div class="detective-case-label">案件</div>
-        <h2>科技发展一定会带来更多财富吗？</h2>
-        <p>从“金钱”出发，调查科技带来的机会、风险和可能的解决办法。这里没有唯一的调查路线，你的选择会影响最后形成的观点。</p>
+        <h2 id="detectiveCaseTitle">科技发展一定会带来更多财富吗？</h2>
+        <p id="detectiveCaseCopy">从“金钱”出发，调查科技带来的机会、风险和可能的解决办法。这里没有唯一的调查路线，你的选择会影响最后形成的观点。</p>
       </section>
       <div class="detective-layout">
         <section class="detective-board" aria-labelledby="detectiveBoardTitle">
@@ -455,7 +510,7 @@
             <div class="detective-choices" id="detectiveChoices"></div>
             <div class="detective-feedback" id="detectiveFeedback" hidden></div>
           </div>
-          <div class="detective-actions"><button class="secondary" id="detectiveBack" type="button" disabled>← 回到上一岔路</button><button class="secondary" id="detectiveRestart" type="button">重新开始调查</button></div>
+          <div class="detective-actions"><button class="secondary" id="detectiveBack" type="button" disabled>← 回到上一岔路</button><button class="secondary" id="detectiveRestart" type="button">重新开始当前方向</button><button class="secondary" id="detectiveClearCase" type="button" disabled>清除本案件调查结果</button></div>
         </section>
         <aside class="detective-notebook" aria-labelledby="detectiveNotebookTitle">
           <div class="detective-notebook-head"><h3 id="detectiveNotebookTitle">我的调查记录</h3><span>选择后自动记录</span></div>
@@ -470,12 +525,18 @@
         <div class="detective-conclusion-label">根据调查线形成的完整段落</div>
         <div class="detective-conclusion-paragraph" id="detectiveConclusionParagraph"></div>
         <div class="detective-conclusion-note">段落结构：先说明行动，再解释直接影响，继续追踪后续结果，最后回扣核心观点。</div>
+        <div class="detective-conclusion-actions" id="detectiveConclusionActions"></div>
+        <div class="detective-results-summary" id="detectiveCompletedResults" hidden>
+          <h3 id="detectiveCompletedResultsTitle">本案件已经完成的调查结果</h3>
+          <p>把几个方向放在一起看，才能看到同一个案件的不同侧面。</p>
+          <div id="detectiveCompletedResultsList"></div>
+        </div>
       </section>
       <section class="detective-file">
-        <button class="detective-file-toggle" id="detectiveFileToggle" type="button" aria-expanded="false">查看完整案卷</button>
+        <button class="detective-file-toggle" id="detectiveFileToggle" type="button" aria-expanded="false">查看已完成调查结果</button>
         <div class="detective-file-content" id="detectiveFileContent" hidden>
-          <h3>完整调查参考</h3>
-          <p>完整答案默认收起。你可以先自己探索，再打开案卷比较不同路径。</p>
+          <h3>已完成调查结果</h3>
+          <p>这里先只显示你已经完成的调查方向；没有调查的内容不会提前出现。</p>
           <div id="detectiveFileRoutes"></div>
         </div>
       </section>
@@ -758,7 +819,7 @@
     let introIndex=0;let introStepIndex=0;let introAnswered=false;let activeView='intro';let activePageKey=0;
     // 使用新的记录版本，让本次 demo 从空白进度开始，不沿用旧练习记录。
     const pageStateKey='content-expansion-training-page-v2';
-    const persistPageState=()=>{const state={view:activeView,key:activePageKey,introIndex,introSummaryVisible:!$('introSummary').hidden,nounFlowIndex,nounFlowStarted,activeWordGroup,wordIndex,exerciseIndex,stepIndex,paragraphQaIndex,paragraphSelections,paragraphAnswers,paragraphStarted,paragraphViewStarted,paragraphEnglishIndex,paragraphEnglishAnswers,paragraphFinished,detectiveRouteKey,detectiveStep,detectivePath,detectiveSelected,detectiveStarted,detectiveCompleted};try{localStorage.setItem(pageStateKey,JSON.stringify(state))}catch(error){}try{history.replaceState(null,'',`#page=${encodeURIComponent(JSON.stringify(state))}`)}catch(error){}};
+    const persistPageState=()=>{const state={view:activeView,key:activePageKey,introIndex,introSummaryVisible:!$('introSummary').hidden,nounFlowIndex,nounFlowStarted,activeWordGroup,wordIndex,exerciseIndex,stepIndex,paragraphQaIndex,paragraphSelections,paragraphAnswers,paragraphStarted,paragraphViewStarted,paragraphEnglishIndex,paragraphEnglishAnswers,paragraphFinished,detectiveIntroSeen,detectiveCaseKey,detectiveRouteKey,detectiveStep,detectivePath,detectiveSelected,detectiveStarted,detectiveCompleted,detectiveCompletedRoutes};try{localStorage.setItem(pageStateKey,JSON.stringify(state))}catch(error){}try{history.replaceState(null,'',`#page=${encodeURIComponent(JSON.stringify(state))}`)}catch(error){}};
     const readPageState=()=>{try{const stored=localStorage.getItem(pageStateKey);if(stored)return JSON.parse(stored)}catch(error){}try{const match=location.hash.match(/^#page=(.*)$/);return match?JSON.parse(decodeURIComponent(match[1])):null}catch(error){return null}};
     const currentIntroStep=()=>{const scene=introScenes[introIndex];return scene.steps?scene.steps[introStepIndex]:scene};
     const showIntroTraining=()=>{$('introHeader').hidden=false;$('introProgress').hidden=false;$('introScene').hidden=false};
@@ -897,40 +958,146 @@ const finalNounSentence=(item,value)=>{const text=String(value||'').trim();if(it
       ],paragraph:'新技术可以提高工作效率，降低生产成本，并增加企业利润。企业可以把一部分利润投入研发，继续推动技术发展；但与此同时，自动化也可能替代部分工作岗位，造成就业压力。因此，技术发展既能创造财富，也可能带来新的社会问题。只有配套职业技能培训和社会保障，才能让更多人适应变化、分享技术进步带来的收益。'}
     };
     const detectiveStartChoices=[{key:'wealth',label:'调查财富线',desc:'科技如何提高效率、降低成本并增加利润？'},{key:'risk',label:'调查风险线',desc:'科技如何替代部分工作，以及社会怎样回应？'},{key:'balance',label:'调查平衡线',desc:'科技怎样创造财富，同时带来哪些需要解决的问题？'}];
-    let detectiveRouteKey='';let detectiveStep=0;let detectivePath=['金钱'];let detectiveSelected=[];let detectiveStarted=false;let detectiveCompleted=false;let detectiveFileOpen=false;
-    const detectiveCurrentRoute=()=>detectiveRoutes[detectiveRouteKey];
-    const renderDetectiveFile=()=>{$('detectiveFileRoutes').innerHTML=detectiveStartChoices.map(choice=>{const route=detectiveRoutes[choice.key];const path=['金钱','科技',route.entry,...route.steps.map(step=>step.next)];return `<article class="detective-route-card"><b>${escapeHtml(route.label)} · 完整段落</b><p><span>${escapeHtml(path.join(' → '))}</span></p><p>${escapeHtml(route.paragraph)}</p></article>`}).join('')};
-    const renderDetective=()=>{const route=detectiveCurrentRoute();$('detectiveProgress').textContent=!detectiveStarted?'尚未开始调查':detectiveCompleted?'调查完成 ✓':`${route.label} · ${detectiveStep} / ${route.steps.length}`;$('detectiveTrail').innerHTML=detectivePath.map((node,index)=>`${index?'<i class="detective-trail-arrow">→</i>':''}<span class="detective-trail-node ${index===0?'root':''}">${escapeHtml(node)}</span>`).join('');$('detectiveNotes').innerHTML=detectivePath.length>1?detectivePath.slice(1).map((node,index)=>`<div class="detective-note"><small>已发现线索 ${index+1}</small>${escapeHtml(node)}</div>`).join(''):'<div class="detective-empty">还没有线索。选择一个方向，开始调查。</div>';$('detectiveBack').disabled=!detectiveRouteKey||detectiveStep===0;$('detectiveCompose').disabled=!detectiveCompleted;if(!detectiveStarted){$('detectiveQuestionLabel').textContent='案件入口';$('detectiveQuestion').textContent='你想先调查科技带来的哪一面？';$('detectiveTrailNote').textContent='先选择一条线索';$('detectiveChoices').innerHTML=detectiveStartChoices.map(choice=>`<button class="detective-choice" data-detective-route="${choice.key}" type="button"><b>${escapeHtml(choice.label)}</b><br>${escapeHtml(choice.desc)}</button>`).join('');$('detectiveFeedback').hidden=true;return}if(detectiveCompleted){$('detectiveQuestionLabel').textContent='案件已经可以结案';$('detectiveQuestion').textContent='你想把这条调查路径整理成段落吗？';$('detectiveChoices').innerHTML='<div class="detective-empty">你已经完成了一条完整调查路径。可以查看结论，也可以回到岔路口调查另一条线。</div>';$('detectiveConclusionTitle').textContent=`${route.label} · 调查结论`;$('detectiveConclusionPath').textContent=detectivePath.join(' → ');$('detectiveConclusionParagraph').textContent=route.paragraph;$('detectiveConclusion').hidden=false;$('detectiveFeedback').hidden=false;$('detectiveFeedback').className='detective-feedback';$('detectiveFeedback').textContent='调查完成。不同路径会形成不同的观点重点。';return}const step=route.steps[detectiveStep];$('detectiveTrailNote').textContent='每选择一条线索，调查板就会继续展开';$('detectiveQuestionLabel').textContent=step.label;$('detectiveQuestion').textContent=step.question;$('detectiveChoices').innerHTML=step.options.map((option,index)=>`<button class="detective-choice ${detectiveSelected[detectiveStep]===index?'selected':''}" data-detective-option="${index}" type="button">${String.fromCharCode(65+index)} · ${escapeHtml(option)}</button>`).join('');$('detectiveFeedback').hidden=true};
-    const chooseDetectiveRoute=key=>{const route=detectiveRoutes[key];if(!route)return;detectiveRouteKey=key;detectiveStep=0;detectivePath=['金钱','科技',route.entry];detectiveSelected=[];detectiveStarted=true;detectiveCompleted=false;renderDetective();persistPageState()};
-    const chooseDetectiveOption=index=>{const route=detectiveCurrentRoute();const step=route.steps[detectiveStep];if(index!==step.correct){$('detectiveFeedback').hidden=false;$('detectiveFeedback').className='detective-feedback warn';$('detectiveFeedback').textContent='这条线索还没有接上当前调查。先追踪“具体发生了什么”，再继续往下。';return}detectiveSelected[detectiveStep]=index;detectivePath.push(step.next);const feedbackText=`发现了新线索。${step.reason}`;detectiveStep+=1;if(detectiveStep>=route.steps.length){detectiveCompleted=true;$('detectiveConclusionTitle').textContent=`${route.label} · 调查结论`;$('detectiveConclusionPath').textContent=detectivePath.join(' → ');$('detectiveConclusionParagraph').textContent=route.paragraph;$('detectiveConclusion').hidden=false}renderDetective();$('detectiveFeedback').hidden=false;$('detectiveFeedback').className='detective-feedback';$('detectiveFeedback').textContent=feedbackText;persistPageState()};
-    const resetDetective=()=>{detectiveRouteKey='';detectiveStep=0;detectivePath=['金钱'];detectiveSelected=[];detectiveStarted=false;detectiveCompleted=false;$('detectiveConclusion').hidden=true;renderDetective();persistPageState();window.scrollTo({top:0,behavior:'smooth'})};
+    const educationRoutes={
+      skills:{label:'技能线',entry:'获得专业技能',steps:[
+        {label:'线索 1 · 过程',question:'教育和技能培训首先会带来什么变化？',options:['获得更具体、更有用的专业技能','让所有人马上找到高薪工作','消除所有行业差异'],correct:0,next:'获得专业技能',reason:'教育先改变的是人的知识和技能，而不是直接保证某个结果。'},
+        {label:'线索 2 · 影响',question:'获得专业技能以后，学生可能增加什么机会？',options:['能够胜任更多类型的工作','以后不需要继续学习','所有公司都会录用他'],correct:0,next:'能够胜任更多工作',reason:'技能提高可以扩大一个人的工作选择，但不能推出一定被录用。'},
+        {label:'线索 3 · 结果',question:'能够胜任更多工作，可能怎样影响收入？',options:['增加获得稳定收入的机会','保证收入永远一样','让所有人的收入完全相同'],correct:0,next:'增加稳定收入的机会',reason:'更多工作机会可能带来更稳定的收入，但收入还会受到行业、经验和市场需求影响。'}
+      ],paragraph:'教育和技能培训可以提高收入，因为它们先让学习者获得更具体、更有用的专业技能。比如，系统学习编程、护理或机械操作的人，不只是记住一些知识，还能完成原来不会完成的具体任务。这些技能使他能够胜任更多类型的工作，并在求职时展示更清晰的能力。工作机会增加后，他获得稳定收入和持续发展的可能性也会增加。不过，收入还会受到行业需求、工作经验和市场变化的影响，所以教育提高的是机会和能力，并不是自动保证高收入。'},
+      access:{label:'机会线',entry:'接触更多学习资源',steps:[
+        {label:'线索 1 · 过程',question:'教育首先可以为学习者提供什么？',options:['接触更多学习资源和信息','保证每个人拥有相同结果','让所有困难立刻消失'],correct:0,next:'接触更多学习资源',reason:'教育会扩大一个人获取知识、信息和指导的机会。'},
+        {label:'线索 2 · 影响',question:'接触更多资源以后，学习者可能怎样改变？',options:['更容易发现适合自己的发展方向','不再需要判断信息真假','一定比别人更成功'],correct:0,next:'发现发展方向',reason:'更多信息帮助人比较不同选择，但仍然需要自己的判断和行动。'},
+        {label:'线索 3 · 结果',question:'发现适合的发展方向之后，可能带来什么结果？',options:['更有可能进入合适的行业并获得收入','以后完全不会遇到竞争','一定马上变得富有'],correct:0,next:'进入合适行业并获得收入',reason:'方向更清晰可以提高选择合适工作的可能性，但不能保证立刻成功。'}
+      ],paragraph:'教育和技能培训可能提高收入，因为它们让学习者接触更多学习资源、行业信息和有经验的指导。学习者通过比较不同专业和职业的要求，可以更早发现适合自己的发展方向，并有针对性地准备技能和证书。方向更清晰以后，他更有可能进入合适的行业，减少因为信息不足而反复试错的成本。进入合适的行业并积累经验后，获得稳定收入和继续晋升的可能性也会增加。不过，教育提供的是更好的机会和准备，而不是自动成功的保证。'},
+      gap:{label:'差距线',entry:'缩小技能差距',steps:[
+        {label:'线索 1 · 过程',question:'职业技能培训可以先帮助谁改变什么？',options:['帮助缺少技能的人补上能力差距','让所有人不需要任何训练','直接消除收入差距'],correct:0,next:'补上能力差距',reason:'培训首先针对具体能力不足，帮助学习者获得进入工作的基础。'},
+        {label:'线索 2 · 影响',question:'能力差距缩小以后，学习者可能获得什么？',options:['更多进入就业市场的机会','保证所有岗位都适合自己','不再需要积累工作经验'],correct:0,next:'获得更多就业机会',reason:'能力提升可能打开更多就业机会，但仍需要匹配岗位和积累经验。'},
+        {label:'线索 3 · 结果',question:'就业机会增加以后，社会可能出现什么变化？',options:['更多人有机会获得收入，收入差距可能缩小','所有人的收入一定完全相同','贫困问题会自动消失'],correct:0,next:'更多人获得收入，差距可能缩小',reason:'更多人进入就业市场可能改善收入分配，但不能夸大为自动解决所有问题。'}
+      ],paragraph:'教育和技能培训有助于提高收入，也可能缩小收入差距。培训先帮助缺少技能的人补上能力差距，让他们掌握进入就业市场所需要的基本能力。随后，他们可以申请更多岗位、获得更多面试机会，并通过工作经验逐步提高收入。这样，原本因为教育资源不足而被排除在外的人，也有机会获得收入和改善生活。收入差距可能因此缩小，但还需要公平的教育机会、合理的就业制度和持续的社会支持。'}
+    };
+    const detectiveCaseConfigs={
+      tech:{title:'科技发展一定会带来更多财富吗？',copy:'从“金钱”出发，调查科技带来的机会、风险和可能的解决办法。这里没有唯一的调查路线，你的选择会影响最后形成的观点。',prefix:['金钱','科技'],startQuestion:'你想先调查科技带来的哪一面？',startChoices:detectiveStartChoices,routes:detectiveRoutes},
+      education:{title:'教育和技能培训一定能提高收入吗？',copy:'从“金钱”出发，调查教育如何改变技能、机会和收入，同时注意它的边界。',prefix:['金钱','教育'],startQuestion:'你想先调查教育影响收入的哪一面？',startChoices:[{key:'skills',label:'调查技能线',desc:'技能怎样转化为工作机会和收入？'},{key:'access',label:'调查机会线',desc:'学习资源怎样改变发展方向？'},{key:'gap',label:'调查差距线',desc:'技能培训怎样帮助更多人获得收入？'}],routes:educationRoutes}
+    };
+    const detectiveCaseOrder=['tech','education'];
+    let detectiveIntroSeen=false;let detectiveCaseKey='tech';let detectiveRouteKey='';let detectiveStep=0;let detectivePath=['金钱'];let detectiveSelected=[];let detectiveStarted=false;let detectiveCompleted=false;let detectiveCompletedRoutes={tech:[],education:[]};let detectiveFileOpen=false;
+    const detectiveCurrentCase=()=>detectiveCaseConfigs[detectiveCaseKey]||detectiveCaseConfigs.tech;
+    const detectiveCurrentRoute=()=>detectiveCurrentCase().routes[detectiveRouteKey];
+    const detectiveCurrentChoices=()=>detectiveCurrentCase().startChoices;
+    const isDetectiveCaseUnlocked=key=>key==='tech'||(key==='education'&&(detectiveCompletedRoutes.tech||[]).length===detectiveCaseConfigs.tech.startChoices.length);
+    const isDetectiveCaseCompleted=key=>key in detectiveCompletedRoutes&&(detectiveCompletedRoutes[key]||[]).length===detectiveCaseConfigs[key].startChoices.length;
+    const renderDetectiveFile=()=>{const config=detectiveCurrentCase();const completed=new Set(detectiveCompletedRoutes[detectiveCaseKey]||[]);const cards=config.startChoices.filter(choice=>completed.has(choice.key)).map(choice=>{const route=config.routes[choice.key];const path=[...config.prefix,route.entry,...route.steps.map(step=>step.next)];return `<article class="detective-route-card"><b>${escapeHtml(route.label)} · 已完成</b><p><span>${escapeHtml(path.join(' → '))}</span></p><p>${escapeHtml(route.paragraph)}</p></article>`}).join('');$('detectiveFileRoutes').innerHTML=cards||'<div class="detective-empty">你还没有完成任何调查方向。先完成一个方向，这里再显示对应结果。</div>'};
+    const renderDetectiveCompletedResults=()=>{const config=detectiveCurrentCase();const completed=new Set(detectiveCompletedRoutes[detectiveCaseKey]||[]);const items=config.startChoices.filter(choice=>completed.has(choice.key)).map(choice=>{const route=config.routes[choice.key];const path=[...config.prefix,route.entry,...route.steps.map(step=>step.next)];return `<article class="detective-result-card"><b>${escapeHtml(route.label)}</b><div class="detective-result-path">${escapeHtml(path.join(' → '))}</div><p>${escapeHtml(route.paragraph)}</p></article>`}).join('');$('detectiveCompletedResultsList').innerHTML=items||'';$('detectiveCompletedResultsTitle').textContent=completed.size>=config.startChoices.length?'本案件的三个调查结果':'已经完成的调查结果';$('detectiveCompletedResults').hidden=!items};
+    const renderDetective=()=>{
+      const currentCase=detectiveCurrentCase();
+      const route=detectiveCurrentRoute();
+      $('detectiveCaseTitle').textContent=currentCase.title;
+      $('detectiveCaseCopy').textContent=currentCase.copy;
+      $('detectiveProgress').textContent=!detectiveStarted?'尚未开始调查':detectiveCompleted?'调查完成 ✓':`${route.label} · ${detectiveStep} / ${route.steps.length}`;
+      $('detectiveTrail').innerHTML=detectivePath.map((node,index)=>`${index?'<i class="detective-trail-arrow">→</i>':''}<span class="detective-trail-node ${index===0?'root':''}">${escapeHtml(node)}</span>`).join('');
+      $('detectiveNotes').innerHTML=detectivePath.length>1?detectivePath.slice(1).map((node,index)=>`<div class="detective-note"><small>已发现线索 ${index+1}</small>${escapeHtml(node)}</div>`).join(''):'<div class="detective-empty">还没有线索。选择一个方向，开始调查。</div>';
+      $('detectiveBack').disabled=!detectiveRouteKey||detectiveStep===0;
+      $('detectiveCompose').disabled=!detectiveCompleted;
+      $('detectiveClearCase').disabled=(detectiveCompletedRoutes[detectiveCaseKey]||[]).length===0;
+      renderDetectiveCompletedResults();
+      if(!detectiveStarted){
+        $('detectiveQuestionLabel').textContent='案件入口';
+        $('detectiveQuestion').textContent=currentCase.startQuestion;
+        $('detectiveTrailNote').textContent='先选择一条线索';
+        $('detectiveChoices').innerHTML=detectiveCurrentChoices().map(choice=>`<button class="detective-choice" data-detective-route="${choice.key}" type="button"><b>${escapeHtml(choice.label)}</b><br>${escapeHtml(choice.desc)}</button>`).join('');
+        $('detectiveFeedback').hidden=true;
+        $('detectiveConclusion').hidden=true;
+        $('detectiveConclusionActions').innerHTML='';
+        return
+      }
+      if(detectiveCompleted){
+        $('detectiveQuestionLabel').textContent='案件已经可以结案';
+        $('detectiveQuestion').textContent='你想把这条调查路径整理成段落吗？';
+        $('detectiveChoices').innerHTML='<div class="detective-empty">你已经完成了一条完整调查路径。可以查看结论，也可以回到案件列表调查其他方向。</div>';
+        $('detectiveConclusionTitle').textContent=`${route.label} · 调查结论`;
+        $('detectiveConclusionPath').textContent=detectivePath.join(' → ');
+        $('detectiveConclusionParagraph').textContent=route.paragraph;
+        $('detectiveConclusion').hidden=false;
+        $('detectiveFeedback').hidden=false;
+        $('detectiveFeedback').className='detective-feedback';
+        const completedCount=(detectiveCompletedRoutes[detectiveCaseKey]||[]).length;
+        const totalCount=currentCase.startChoices.length;
+        $('detectiveFeedback').textContent=completedCount>=totalCount?'这个案件的三个调查方向都完成了。下面可以一次查看三个结果。':'这条调查路线已经完成。现在可以直接继续调查下一个方向。';
+        if(completedCount>=totalCount){
+          const nextIndex=detectiveCaseOrder.indexOf(detectiveCaseKey)+1;
+          const nextCaseKey=detectiveCaseOrder[nextIndex];
+          const nextCase=nextCaseKey&&detectiveCaseConfigs[nextCaseKey];
+          $('detectiveConclusionActions').innerHTML=nextCase?`<p>本案件已完成 3 / 3 个方向。下一个案件已经解锁。</p><button class="primary" type="button" data-detective-case="${nextCaseKey}">进入下一个案件：${escapeHtml(nextCase.title)} →</button>`:'<p>本案件已完成 3 / 3 个方向。可以返回案件列表，选择其他案件。</p>';
+        }else{
+          const completedRoutes=detectiveCompletedRoutes[detectiveCaseKey]||[];
+          const nextChoices=currentCase.startChoices.filter(choice=>!completedRoutes.includes(choice.key));
+          $('detectiveConclusionActions').innerHTML=`<p>已完成 ${completedCount} / ${totalCount} 个方向。请选择下一个方向继续调查：</p>${nextChoices.map(choice=>`<button class="secondary" type="button" data-detective-route="${choice.key}">${escapeHtml(choice.label)} →</button>`).join('')}`;
+        }
+        return
+      }
+      const step=route.steps[detectiveStep];
+      $('detectiveConclusion').hidden=true;
+      $('detectiveConclusionActions').innerHTML='';
+      $('detectiveTrailNote').textContent='每选择一条线索，调查板就会继续展开';
+      $('detectiveQuestionLabel').textContent=step.label;
+      $('detectiveQuestion').textContent=step.question;
+      $('detectiveChoices').innerHTML=step.options.map((option,index)=>`<button class="detective-choice ${detectiveSelected[detectiveStep]===index?'selected':''}" data-detective-option="${index}" type="button">${String.fromCharCode(65+index)} · ${escapeHtml(option)}</button>`).join('');
+      $('detectiveFeedback').hidden=true
+    };
+    const chooseDetectiveRoute=key=>{const route=detectiveCurrentCase().routes[key];if(!route)return;detectiveRouteKey=key;detectiveStep=0;detectivePath=[...detectiveCurrentCase().prefix,route.entry];detectiveSelected=[];detectiveStarted=true;detectiveCompleted=false;renderDetective();persistPageState()};
+    const chooseDetectiveOption=index=>{const route=detectiveCurrentRoute();const step=route.steps[detectiveStep];if(index!==step.correct){$('detectiveFeedback').hidden=false;$('detectiveFeedback').className='detective-feedback warn';$('detectiveFeedback').textContent='这条线索还没有接上当前调查。先追踪“具体发生了什么”，再继续往下。';return}detectiveSelected[detectiveStep]=index;detectivePath.push(step.next);const feedbackText=`发现了新线索。${step.reason}`;detectiveStep+=1;if(detectiveStep>=route.steps.length){detectiveCompleted=true;const completed=detectiveCompletedRoutes[detectiveCaseKey]||[];if(!completed.includes(detectiveRouteKey))completed.push(detectiveRouteKey);detectiveCompletedRoutes[detectiveCaseKey]=completed;$('detectiveConclusionTitle').textContent=`${route.label} · 调查结论`;$('detectiveConclusionPath').textContent=detectivePath.join(' → ');$('detectiveConclusionParagraph').textContent=route.paragraph;$('detectiveConclusion').hidden=false;renderDetectiveFile()}renderDetective();$('detectiveFeedback').hidden=false;$('detectiveFeedback').className='detective-feedback';$('detectiveFeedback').textContent=feedbackText;persistPageState()};
+    const resetDetective=(caseKey=detectiveCaseKey)=>{detectiveCaseKey=caseKey||'tech';detectiveRouteKey='';detectiveStep=0;detectivePath=[...detectiveCurrentCase().prefix];detectiveSelected=[];detectiveStarted=false;detectiveCompleted=false;$('detectiveConclusion').hidden=true;renderDetectiveFile();renderDetective();persistPageState();window.scrollTo({top:0,behavior:'smooth'})};
+    const clearDetectiveCase=()=>{detectiveCompletedRoutes[detectiveCaseKey]=[];detectiveFileOpen=false;$('detectiveFileContent').hidden=true;$('detectiveFileToggle').textContent='查看已完成调查结果';$('detectiveFileToggle').setAttribute('aria-expanded','false');resetDetective(detectiveCaseKey)};
     renderDetectiveFile();
     let detectiveMapGroup='';
     const detectiveMapGroups=[
       {key:'create',label:'创造财富',copy:'调查财富怎样被创造出来。',chain:'行动 → 效率或能力 → 收入或利润',cases:[
         {key:'tech',title:'科技发展一定会带来更多财富吗？',chain:'科技 → 效率 → 成本 → 利润',open:true},
-        {title:'教育和技能培训一定能提高收入吗？',chain:'教育 → 技能 → 工作机会 → 收入'},
-        {title:'延长工作时间一定能增加收入吗？',chain:'时间 → 产出 → 收入 → 健康代价'}
+        {key:'education',title:'教育和技能培训一定能提高收入吗？',chain:'教育 → 技能 → 工作机会 → 收入'},
+        {key:'worktime',title:'延长工作时间一定能增加收入吗？',chain:'时间 → 产出 → 收入 → 健康代价'}
       ]},
       {key:'expand',label:'扩大财富',copy:'调查财富怎样通过市场、人口和消费继续扩大。',chain:'市场或需求 → 生产扩大 → 就业和利润',cases:[
-        {title:'全球化一定能让所有地区更富裕吗？',chain:'全球市场 → 贸易 → 规模 → 财富'},
-        {title:'城市化一定能促进经济发展吗？',chain:'人口集中 → 产业集中 → 工作机会 → 发展'},
-        {title:'广告和消费一定能推动经济增长吗？',chain:'广告 → 需求 → 生产 → 就业和利润'}
+        {key:'globalization',title:'全球化一定能让所有地区更富裕吗？',chain:'全球市场 → 贸易 → 规模 → 财富'},
+        {key:'urbanization',title:'城市化一定能促进经济发展吗？',chain:'人口集中 → 产业集中 → 工作机会 → 发展'},
+        {key:'advertising',title:'广告和消费一定能推动经济增长吗？',chain:'广告 → 需求 → 生产 → 就业和利润'}
       ]},
       {key:'balance',label:'代价与平衡',copy:'调查财富增长之后带来的问题，以及可能的解决办法。',chain:'财富增长 → 新问题 → 配套办法 → 更持久的发展',cases:[
-        {title:'资源开发一定能带来长期发展吗？',chain:'资源开发 → 收入和就业 → 环境代价'},
-        {title:'经济增长一定能改善所有人的生活吗？',chain:'财富增加 → 公共服务 → 分配差距'},
-        {title:'环境保护会阻碍经济发展吗？',chain:'环保投入 → 绿色技术 → 长期发展'}
+        {key:'resources',title:'资源开发一定能带来长期发展吗？',chain:'资源开发 → 收入和就业 → 环境代价'},
+        {key:'growth',title:'经济增长一定能改善所有人的生活吗？',chain:'财富增加 → 公共服务 → 分配差距'},
+        {key:'environment',title:'环境保护会阻碍经济发展吗？',chain:'环保投入 → 绿色技术 → 长期发展'}
       ]}
     ];
-    const renderDetectiveMap=()=>{const group=detectiveMapGroups.find(item=>item.key===detectiveMapGroup);$('detectiveMapGroups').innerHTML=detectiveMapGroups.map(item=>`<button class="detective-map-group ${item.key===detectiveMapGroup?'active':''}" data-detective-map-group="${item.key}" type="button"><h3>${escapeHtml(item.label)}</h3><p>${escapeHtml(item.copy)}</p><div class="detective-map-chain">${escapeHtml(item.chain)}</div></button>`).join('');$('detectiveCasePicker').hidden=!group;if(!group)return;$('detectiveMapGroupLabel').textContent=`关系方向 · ${group.label}`;$('detectiveMapGroupTitle').textContent=group.label;$('detectiveMapGroupCopy').textContent=group.copy;$('detectiveCaseNotice').hidden=true;$('detectiveCaseCards').innerHTML=group.cases.map(item=>`<article class="detective-case-card"><h3>${escapeHtml(item.title)}</h3><p>调查关系</p><div class="detective-case-chain">${escapeHtml(item.chain)}</div><button class="${item.open?'primary':'secondary'}" type="button" ${item.open?'data-detective-case="tech"':'disabled'}>${item.open?'开始调查 →':'后续开放'}</button></article>`).join('')};
+    const renderDetectiveMap=()=>{
+      const group=detectiveMapGroups.find(item=>item.key===detectiveMapGroup);
+      $('detectiveMapGroups').innerHTML=detectiveMapGroups.map(item=>`<button class="detective-map-group ${item.key===detectiveMapGroup?'active':''}" data-detective-map-group="${item.key}" type="button"><h3>${escapeHtml(item.label)}</h3><p>${escapeHtml(item.copy)}</p><div class="detective-map-chain">${escapeHtml(item.chain)}</div></button>`).join('');
+      $('detectiveCasePicker').hidden=!group;
+      if(!group)return;
+      $('detectiveMapGroupLabel').textContent=`关系方向 · ${group.label}`;
+      $('detectiveMapGroupTitle').textContent=group.label;
+      $('detectiveMapGroupCopy').textContent=group.copy;
+      const techFinished=isDetectiveCaseCompleted('tech');
+      const showUnlockNotice=group.key==='create'&&techFinished;
+      $('detectiveCaseNotice').hidden=!showUnlockNotice;
+      if(showUnlockNotice)$('detectiveCaseNotice').textContent='科技案件的三个调查方向都已完成。下一个案件“教育和技能培训一定能提高收入吗？”已经解锁。';
+      $('detectiveCaseCards').innerHTML=group.cases.map(item=>{
+        const unlocked=isDetectiveCaseUnlocked(item.key);
+        const completed=isDetectiveCaseCompleted(item.key);
+        const completedCount=(detectiveCompletedRoutes[item.key]||[]).length;
+        const status=completed?'已完成三个调查方向':unlocked?(completedCount?`已完成 ${completedCount} / ${detectiveCaseConfigs[item.key]?.startChoices.length||3} 个方向`:'可以进入调查'):'后续开放';
+        const buttonText=completed?'再次调查 →':unlocked?'开始调查 →':'完成前案后解锁';
+        const buttonData=unlocked?`data-detective-case="${item.key}"`:'';
+        return `<article class="detective-case-card ${unlocked?'unlocked':''} ${completed?'completed':''}"><h3>${escapeHtml(item.title)}</h3><p>${status}</p><div class="detective-case-chain">${escapeHtml(item.chain)}</div><button class="${unlocked?'primary':'secondary'}" type="button" ${buttonData} ${unlocked?'':'disabled'}>${buttonText}</button></article>`
+      }).join('')
+    };
     renderDetectiveMap();
+    $('detectiveIntroStart').addEventListener('click',()=>{detectiveIntroSeen=true;$('detectiveIntro').hidden=true;$('detectiveMapPanel').hidden=false;renderDetectiveMap();persistPageState();window.scrollTo({top:0,behavior:'smooth'})});
     $('detectiveMapBack').addEventListener('click',()=>{detectiveMapGroup='';renderDetectiveMap()});
-    $('detectiveReturnMap').addEventListener('click',()=>{resetDetective();$('detectiveWorkspace').hidden=true;$('detectiveMapPanel').hidden=false;detectiveMapGroup='';renderDetectiveMap();window.scrollTo({top:0,behavior:'smooth'})});
-    document.querySelectorAll('[data-nav-key="detective"]').forEach(button=>button.addEventListener('click',()=>{resetDetective();$('detectiveWorkspace').hidden=true;$('detectiveMapPanel').hidden=false;detectiveMapGroup='';renderDetectiveMap();document.querySelector('.top-status span').textContent='观点关系地图'}));
-    document.addEventListener('click',event=>{const groupButton=event.target.closest('[data-detective-map-group]');if(groupButton){detectiveMapGroup=groupButton.dataset.detectiveMapGroup;renderDetectiveMap();return}const caseButton=event.target.closest('[data-detective-case]');if(caseButton){$('detectiveMapPanel').hidden=true;$('detectiveWorkspace').hidden=false;resetDetective();window.scrollTo({top:0,behavior:'smooth'})}});
-    $('detectiveFileToggle').addEventListener('click',()=>{detectiveFileOpen=!detectiveFileOpen;$('detectiveFileContent').hidden=!detectiveFileOpen;$('detectiveFileToggle').textContent=detectiveFileOpen?'收起完整案卷':'查看完整案卷';$('detectiveFileToggle').setAttribute('aria-expanded',String(detectiveFileOpen))});
-    $('detectiveRestart').addEventListener('click',resetDetective);
+    $('detectiveReturnMap').addEventListener('click',()=>{detectiveIntroSeen=true;resetDetective('tech');$('detectiveWorkspace').hidden=true;$('detectiveIntro').hidden=true;$('detectiveMapPanel').hidden=false;detectiveMapGroup='';renderDetectiveMap();window.scrollTo({top:0,behavior:'smooth'})});
+    document.querySelectorAll('[data-nav-key="detective"]').forEach(button=>button.addEventListener('click',()=>{detectiveIntroSeen=false;resetDetective('tech');$('detectiveWorkspace').hidden=true;$('detectiveIntro').hidden=false;$('detectiveMapPanel').hidden=true;detectiveMapGroup='';renderDetectiveMap();document.querySelector('.top-status span').textContent='观点关系地图'}));
+    document.addEventListener('click',event=>{const groupButton=event.target.closest('[data-detective-map-group]');if(groupButton){detectiveMapGroup=groupButton.dataset.detectiveMapGroup;renderDetectiveMap();return}const caseButton=event.target.closest('[data-detective-case]');if(caseButton){detectiveCaseKey=caseButton.dataset.detectiveCase;$('detectiveMapPanel').hidden=true;$('detectiveWorkspace').hidden=false;resetDetective(detectiveCaseKey);window.scrollTo({top:0,behavior:'smooth'})}});
+    $('detectiveFileToggle').addEventListener('click',()=>{detectiveFileOpen=!detectiveFileOpen;$('detectiveFileContent').hidden=!detectiveFileOpen;$('detectiveFileToggle').textContent=detectiveFileOpen?'收起已完成调查结果':'查看已完成调查结果';$('detectiveFileToggle').setAttribute('aria-expanded',String(detectiveFileOpen))});
+    $('detectiveRestart').addEventListener('click',()=>resetDetective(detectiveCaseKey));
+    $('detectiveClearCase').addEventListener('click',clearDetectiveCase);
     $('detectiveBack').addEventListener('click',()=>{if(!detectiveRouteKey||detectiveStep===0)return;detectiveStep-=1;detectivePath.pop();detectiveSelected.pop();detectiveCompleted=false;$('detectiveConclusion').hidden=true;renderDetective();persistPageState()});
     $('detectiveCompose').addEventListener('click',()=>{$('detectiveConclusion').hidden=false;$('detectiveConclusion').scrollIntoView({behavior:'smooth',block:'center'})});
     document.addEventListener('click',event=>{const routeButton=event.target.closest('[data-detective-route]');if(routeButton){chooseDetectiveRoute(routeButton.dataset.detectiveRoute);return}const optionButton=event.target.closest('[data-detective-option]');if(optionButton)chooseDetectiveOption(Number(optionButton.dataset.detectiveOption))});
@@ -1001,7 +1168,7 @@ const finalNounSentence=(item,value)=>{const text=String(value||'').trim();if(it
     ];
     document.querySelectorAll('[data-paragraph-route]').forEach(button=>button.addEventListener('click',()=>{const route=Number(button.dataset.paragraphRoute);const item=paragraphRouteTargets[route];const target=$(item.id);const available=route===0?paragraphStarted:route===1?paragraphQaIndex>=paragraphQaItems.length:route===2?paragraphViewStarted:paragraphFinished;let destination=target;if(!available){if(route===0)destination=$('paragraphIntro');else if(route===1)destination=$('paragraphDraft');else if(route===2)destination=paragraphQaIndex>=paragraphQaItems.length?$('paragraphChineseReady'):$('paragraphBody');else destination=paragraphViewStarted?$('paragraphEnglish'):paragraphQaIndex>=paragraphQaItems.length?$('paragraphChineseReady'):$('paragraphBody')}$('paragraphRouteNotice').hidden=available;$('paragraphRouteNotice').textContent=available?'':item.locked;destination.scrollIntoView({behavior:'smooth',block:'center'})}));
     syncParagraphRoute();
-    const restoreSelectedParagraphState=()=>{const saved=readPageState();if(saved?.view==='paragraph'&&saved.key==='detective'){const target=document.querySelector('[data-view="paragraph"][data-nav-key="detective"]');if(target)target.click();detectiveRouteKey=saved.detectiveRouteKey||'';detectiveStep=Number(saved.detectiveStep||0);detectivePath=Array.isArray(saved.detectivePath)&&saved.detectivePath.length?saved.detectivePath:['金钱'];detectiveSelected=Array.isArray(saved.detectiveSelected)?saved.detectiveSelected:[];detectiveStarted=Boolean(saved.detectiveStarted);detectiveCompleted=Boolean(saved.detectiveCompleted);renderDetective();persistPageState();return}if(saved?.view==='paragraph'&&saved.key==='causal'){const target=document.querySelector('[data-view="paragraph"][data-nav-key="causal"]');if(target)target.click();paragraphQaIndex=Math.min(Number(saved.paragraphQaIndex||0),paragraphQaItems.length);paragraphSelections=Array.isArray(saved.paragraphSelections)?saved.paragraphSelections:[];paragraphAnswers=Array.isArray(saved.paragraphAnswers)?saved.paragraphAnswers:[];paragraphStarted=Boolean(saved.paragraphStarted);paragraphViewStarted=Boolean(saved.paragraphViewStarted);paragraphEnglishIndex=Math.min(Number(saved.paragraphEnglishIndex||0),paragraphEnglishItems.length-1);paragraphEnglishAnswers=Array.isArray(saved.paragraphEnglishAnswers)?saved.paragraphEnglishAnswers:[];paragraphFinished=Boolean(saved.paragraphFinished);renderParagraph();persistPageState();return}restorePageState()};
+    const restoreSelectedParagraphState=()=>{const saved=readPageState();if(saved?.view==='paragraph'&&saved.key==='detective'){const target=document.querySelector('[data-view="paragraph"][data-nav-key="detective"]');if(target)target.click();detectiveIntroSeen=Boolean(saved.detectiveIntroSeen);detectiveCaseKey=saved.detectiveCaseKey&&detectiveCaseConfigs[saved.detectiveCaseKey]?saved.detectiveCaseKey:'tech';detectiveRouteKey=saved.detectiveRouteKey||'';detectiveStep=Number(saved.detectiveStep||0);detectivePath=Array.isArray(saved.detectivePath)&&saved.detectivePath.length?saved.detectivePath:[...detectiveCurrentCase().prefix];detectiveSelected=Array.isArray(saved.detectiveSelected)?saved.detectiveSelected:[];detectiveStarted=Boolean(saved.detectiveStarted);detectiveCompleted=Boolean(saved.detectiveCompleted);detectiveCompletedRoutes=saved.detectiveCompletedRoutes&&typeof saved.detectiveCompletedRoutes==='object'?saved.detectiveCompletedRoutes:{tech:[],education:[]};$('detectiveIntro').hidden=detectiveIntroSeen||detectiveStarted;$('detectiveMapPanel').hidden=!detectiveIntroSeen||detectiveStarted;$('detectiveWorkspace').hidden=!detectiveStarted;renderDetective();persistPageState();return}if(saved?.view==='paragraph'&&saved.key==='causal'){const target=document.querySelector('[data-view="paragraph"][data-nav-key="causal"]');if(target)target.click();paragraphQaIndex=Math.min(Number(saved.paragraphQaIndex||0),paragraphQaItems.length);paragraphSelections=Array.isArray(saved.paragraphSelections)?saved.paragraphSelections:[];paragraphAnswers=Array.isArray(saved.paragraphAnswers)?saved.paragraphAnswers:[];paragraphStarted=Boolean(saved.paragraphStarted);paragraphViewStarted=Boolean(saved.paragraphViewStarted);paragraphEnglishIndex=Math.min(Number(saved.paragraphEnglishIndex||0),paragraphEnglishItems.length-1);paragraphEnglishAnswers=Array.isArray(saved.paragraphEnglishAnswers)?saved.paragraphEnglishAnswers:[];paragraphFinished=Boolean(saved.paragraphFinished);renderParagraph();persistPageState();return}restorePageState()};
     restoreSelectedParagraphState();
   </script>
 </body>
