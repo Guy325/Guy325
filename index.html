@@ -231,7 +231,9 @@
     .home-painpoints{margin-top:30px}
     .home-section-title{color:var(--coral);font-size:14px;font-weight:900;letter-spacing:.04em}
     .home-pain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:10px}
-    .home-pain-card{display:flex;flex-direction:column;align-items:flex-start;min-height:166px;padding:17px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+    .home-pain-card{display:flex;flex-direction:column;align-items:flex-start;min-height:166px;padding:17px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+    .home-pain-card:hover{transform:translateY(-2px);border-color:#9ed5cc;box-shadow:0 8px 18px rgba(24,91,86,.09)}
+    .home-pain-card:focus-visible{outline:3px solid rgba(20,145,136,.28);outline-offset:3px}
     .home-pain-card:first-child{border-color:#efc1b1;background:#fff4ed}
     .home-pain-number{color:var(--coral);font-size:12px;font-weight:900}
     .home-pain-card h2{margin-top:6px;font-size:20px}
@@ -256,6 +258,8 @@
     .home-qa h2{margin:12px 0 0;font-size:clamp(25px,3vw,34px);line-height:1.25}
     .home-qa-answer{margin-top:16px;padding-top:14px;border-top:1px solid rgba(217,119,93,.28);color:var(--ink);font-size:18px;line-height:1.7;font-weight:700}
     .home-qa-answer b{display:block;margin-bottom:3px;color:var(--coral);font-size:14px;font-weight:900}
+    .home-qa-answer ol{display:grid;gap:4px;margin:5px 0 0;padding-left:1.35em}
+    .home-qa-answer li{padding-left:4px}
     .home-qa-solution .home-qa-answer b{color:var(--teal)}
     .home-process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-items:stretch;margin-top:18px}
     .home-process-step{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:66px;padding:10px;border-radius:10px;background:#fff;border:1px solid var(--line);text-align:center}
@@ -325,12 +329,12 @@
             <article class="home-qa home-qa-problem">
               <div class="home-qa-label">问题 1 · 学生的卡点</div>
               <h1 id="homeTitle">写作文时，你真正卡在哪里？</h1>
-              <p class="home-qa-answer"><b>回答：</b>你可能不是不会英语，而是不知道想什么、怎么展开、怎样把想法组织起来。</p>
+              <div class="home-qa-answer"><b>回答：</b><ol><li>你可能不是不会英语；</li><li>你不知道想什么；</li><li>你不知道怎么展开；</li><li>你不知道怎样把想法组织起来。</li></ol></div>
             </article>
             <article class="home-qa home-qa-solution">
               <div class="home-qa-label">问题 2 · 网站的作用</div>
               <h2>这个网站怎样帮助你？</h2>
-              <p class="home-qa-answer"><b>回答：</b>从找到观点开始，建立观点之间的关系，再通过不断追问形成汉语因果链，最后逐句构建英语，帮助你把这些问题一步一步解决。</p>
+              <div class="home-qa-answer"><b>回答：</b><ol><li>从观点关系地图开始，找到可以讨论的观点；</li><li>建立不同观点之间的关系；</li><li>通过不断追问，形成汉语因果链；</li><li>逐句构建英语；</li><li>形成完整的英语段落。</li></ol></div>
               <div class="home-process" aria-label="训练流程">
                 <div class="home-process-step"><strong>找到观点</strong><span>观点关系地图</span></div>
                 <div class="home-process-step"><strong>建立关系</strong><span>事情、影响、结果</span></div>
@@ -342,23 +346,23 @@
           <div class="home-painpoints">
             <div class="home-section-title">这三个卡点，会在训练中逐一处理</div>
             <div class="home-pain-grid">
-              <article class="home-pain-card">
+              <article class="home-pain-card" data-view="paragraph" data-nav-key="detective" role="button" tabindex="0">
                 <span class="home-pain-number">01 · 想不出来</span>
                 <h2>没有观点</h2>
                 <p>面对题目不知道从什么角度思考，也看不出个人、公司、社会之间有什么关系。</p>
-                <button class="home-pain-link" data-view="paragraph" data-nav-key="detective" type="button">去观点关系地图 →</button>
+                <span class="home-pain-link">去观点关系地图 →</span>
               </article>
-              <article class="home-pain-card">
+              <article class="home-pain-card" data-view="noun" data-word-group="noun" role="button" tabindex="0">
                 <span class="home-pain-number">02 · 想不清楚</span>
                 <h2>不会展开</h2>
                 <p>有一个观点，却没有过程、原因、依据、例子和结果，读者听完还会继续追问。</p>
-                <button class="home-pain-link" data-view="noun" data-word-group="noun" type="button">去具体化训练 →</button>
+                <span class="home-pain-link">去具体化训练 →</span>
               </article>
-              <article class="home-pain-card">
+              <article class="home-pain-card" data-view="paragraph" data-nav-key="feedback" role="button" tabindex="0">
                 <span class="home-pain-number">03 · 写不出来</span>
                 <h2>不会成段</h2>
                 <p>想法之间关系混乱，不知道怎样把已经想清楚的内容写成完整的英文段落。</p>
-                <button class="home-pain-link" data-view="paragraph" data-nav-key="feedback" type="button">去观点成段训练 →</button>
+                <span class="home-pain-link">去观点成段训练 →</span>
               </article>
             </div>
           </div>
@@ -942,10 +946,12 @@
     // 使用新的记录版本，让本次 demo 从空白进度开始，不沿用旧练习记录。
     const pageStateKey='content-expansion-training-page-v2';
     const persistPageState=()=>{const state={view:activeView,key:activePageKey,introIndex,introSummaryVisible:!$('introSummary').hidden,nounFlowIndex,nounFlowStarted,activeWordGroup,wordIndex,exerciseIndex,stepIndex,paragraphQaIndex,paragraphSelections,paragraphAnswers,paragraphStarted,paragraphViewStarted,paragraphEnglishIndex,paragraphEnglishAnswers,paragraphFinished,detectiveIntroSeen,detectiveCaseKey,detectiveRouteKey,detectiveStep,detectivePath,detectiveSelected,detectiveStarted,detectiveCompleted,detectiveCompletedRoutes};try{localStorage.setItem(pageStateKey,JSON.stringify(state))}catch(error){}try{history.replaceState(null,'',`#page=${encodeURIComponent(JSON.stringify(state))}`)}catch(error){}};
-    const readPageState=()=>{try{const stored=localStorage.getItem(pageStateKey);if(stored)return JSON.parse(stored)}catch(error){}try{const match=location.hash.match(/^#page=(.*)$/);return match?JSON.parse(decodeURIComponent(match[1])):null}catch(error){return null}};
+    // 直接打开网站时进入首页；刷新已有训练页时，使用地址栏中的 hash 恢复当前页面。
+    const readPageState=()=>{try{const match=location.hash.match(/^#page=(.*)$/);return match?JSON.parse(decodeURIComponent(match[1])):null}catch(error){return null}};
     const showTrainingShell=()=>{$('homeModule').hidden=true;$('sidebar').hidden=false;$('productLayout').classList.remove('home-layout')};
     const showHome=()=>{activeView='home';activePageKey='home';$('homeModule').hidden=false;$('sidebar').hidden=true;$('productLayout').classList.add('home-layout');['introModule','nounModule','verbModule','stanceModule','wordModule','sentenceModule','paragraphModule','detectiveModule','nounMemory'].forEach(id=>$(id).hidden=true);document.querySelectorAll('[data-view]').forEach(item=>item.classList.remove('active'));document.querySelector('.top-status span').textContent='训练首页';$('sentenceSelect').hidden=true;persistPageState();window.scrollTo({top:0,behavior:'smooth'})};
     $('homeLink').addEventListener('click',showHome);
+    document.querySelectorAll('.home-pain-card[data-view]').forEach(card=>card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();card.click()}}));
     $('homeStart').addEventListener('click',()=>{showTrainingShell();const first=document.querySelector('.side-child[data-view="intro"][data-intro-index="0"]');if(first)first.click()});
     $('mobileMenuToggle').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('menu-open');$('mobileMenuToggle').textContent=open?'收起训练内容菜单':'打开训练内容菜单';$('mobileMenuToggle').setAttribute('aria-expanded',String(open))});
     const currentIntroStep=()=>{const scene=introScenes[introIndex];return scene.steps?scene.steps[introStepIndex]:scene};
