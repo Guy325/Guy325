@@ -350,7 +350,7 @@
             <div class="side-children" aria-label="作文段落训练">
               <button class="side-child" data-view="paragraph" data-nav-child="paragraph" data-nav-key="feedback" type="button">观点成段训练一<span>形成观点的证据链</span></button>
               <button class="side-child" data-view="paragraph" data-nav-child="paragraph" data-nav-key="causal" type="button">观点成段训练二<span>拆解事情、影响和结果</span></button>
-              <button class="side-child" data-view="paragraph" data-nav-child="paragraph" data-nav-key="extreme" type="button">观点成段训练三<span>危险的极限运动应该被禁止吗？</span></button>
+              <button class="side-child" data-view="paragraph" data-nav-child="paragraph" data-nav-key="extreme" type="button">观点成段训练三<span>给定范围和前提</span></button>
               <button class="side-child" data-view="paragraph" data-nav-child="paragraph" data-nav-key="detective" type="button">观点关系地图<span>从金钱出发探索观点关系</span></button>
             </div>
           </div>
@@ -1220,14 +1220,114 @@ const finalNounSentence=(item,value)=>{const text=String(value||'').trim();if(it
         {label:'线索 3 · 结论',question:'这些公共后果怎样支持“应该禁止或严格限制”的观点？',options:['当个人选择可能造成可避免的严重伤亡，并把风险和成本转移给公众时，社会有理由限制相关项目','只要运动很受欢迎，就不能设置任何限制','公共代价与是否应该管理危险运动没有关系'],correct:0,next:'个人风险转化为公共责任',reason:'最后一步把事实后果连接到政策判断：公共风险和公共成本使限制不再只是干涉个人选择。'}
       ],paragraph:'高危极限运动发生事故后，可能造成严重伤亡；如果事故发生在偏远山区或开放海域，搜救行动还会消耗大量公共资金，并使救援人员承担生命风险。由于距离遥远、环境复杂，搜救需要更多时间、设备和人员，因此一次个人冒险可能转化为更大的社会成本。当个人选择可能造成可避免的伤亡，并把风险和成本转移给公众时，社会就有理由限制相关项目。因此，危险的极限运动应该被禁止或严格限制。'}
     };
+    const expansionRoutes={
+      globalMarket:{label:'市场线',entry:'进入全球市场',steps:[
+        {label:'线索 1 · 机会',question:'全球化首先给企业和地区带来什么机会？',options:['接触更大的市场和更多消费者','让所有地区立刻拥有相同的财富','不需要提高产品质量也能长期发展'],correct:0,next:'接触更大的市场和更多消费者',reason:'全球化首先扩大交易范围，让企业有机会接触本地市场之外的客户，但机会不等于自动获得财富。'},
+        {label:'线索 2 · 影响',question:'接触更多消费者之后，为什么可能带来财富？',options:['订单增加后，企业可能扩大生产并雇佣更多员工','只要消费者变多，所有企业都会自动成功','市场扩大后，产品就不需要竞争和改进'],correct:0,next:'订单增加并扩大生产',reason:'市场扩大可能带来更多订单，企业才有动力增加产量、招聘员工并扩大经营。'},
+        {label:'线索 3 · 边界',question:'生产和就业扩大后，为什么仍不能说所有地区都会更富裕？',options:['能否受益还取决于技能、基础设施和企业竞争力，财富可能集中在部分地区','只要参与全球贸易，所有人的收入一定完全相同','全球市场越大，地区之间就一定没有差距'],correct:0,next:'财富机会增加但受益条件不同',reason:'市场机会能否转化为财富，还取决于一个地区是否具备参与竞争的能力。'}
+      ],paragraph:'全球化可以让企业和地区接触更大的市场以及更多消费者。市场扩大后，成功的企业可能获得更多订单，进而扩大生产、雇佣员工并增加收入。生产和就业增长还可能带动相关服务和基础设施的发展。但是，全球市场带来的机会并不会自动平均分配，因为不同地区在教育、交通、技术和企业竞争力方面存在差异。因此，全球化可能创造更多财富，但要让更多地区真正受益，还需要提高它们参与市场竞争的能力。'},
+      globalTrade:{label:'贸易线',entry:'参与跨地区贸易',steps:[
+        {label:'线索 1 · 分工',question:'不同地区参与贸易时，为什么可以扩大财富？',options:['不同地区可以根据自身优势进行分工，再交换彼此需要的产品和服务','每个地区都必须生产完全相同的产品','贸易只会让产品离开生产地，不会产生任何价值'],correct:0,next:'根据优势分工并交换产品',reason:'贸易通过分工让不同地区把资源投入更擅长的领域，再通过交换获得更多选择。'},
+        {label:'线索 2 · 影响',question:'分工和交换具体怎样影响企业和消费者？',options:['更大的生产规模和更充分的竞争可能降低成本、丰富选择并提高效率','只要发生贸易，所有产品价格都会无限上涨','分工越细，消费者就一定只能购买一种产品'],correct:0,next:'成本降低、选择增加和效率提高',reason:'贸易可能扩大生产规模、促进竞争和资源配置，从而降低部分成本并增加消费者选择。'},
+        {label:'线索 3 · 结果',question:'成本降低和效率提高之后，财富怎样继续流动？',options:['企业可能扩大销售、获得利润，并通过工资、投资和税收把部分收益带入社会','企业获得利润后，财富就不会再影响任何人','只要成本下降，所有人的收入都会自动增加'],correct:0,next:'销售、工资、投资和税收带来收益',reason:'财富还可能通过就业、工资、投资和税收继续影响个人和公共服务。'}
+      ],paragraph:'跨地区贸易可以让不同地区根据自身优势进行分工，再交换彼此需要的产品和服务。分工扩大生产规模，也会促进企业之间的竞争，因此部分产品的成本可能下降，消费者可以获得更多选择。企业销售增加后，可能获得更多利润，并通过工资、投资和税收把部分收益带入社会。这样，贸易就不只是交换商品，还可能推动生产、就业和公共服务的发展。不过，收益能否公平流动，还取决于劳动者的议价能力和社会制度。'},
+      globalDistribution:{label:'分配线',entry:'追踪全球化带来的收益',steps:[
+        {label:'线索 1 · 条件',question:'全球化带来的财富首先可能集中在哪里？',options:['它可能先集中到拥有资本、技术、基础设施和国际竞争力的企业或地区','财富一定会平均流向所有家庭和地区','只要出口增加，所有劳动者都会获得同样的收益'],correct:0,next:'财富集中在资本和技术更强的地区',reason:'掌握资本、技术和基础设施的主体，往往更容易先获得全球市场带来的收益。'},
+        {label:'线索 2 · 影响',question:'收益集中会给其他地区和劳动者带来什么问题？',options:['缺少技能和议价能力的人可能获得低收入，地区之间的差距也可能扩大','收益集中只会让所有人的生活同时变好','只要企业利润增加，收入差距就一定会自动消失'],correct:0,next:'低收入和地区差距扩大',reason:'如果教育、技能和议价能力没有同步提高，全球化收益就可能集中，而竞争压力由弱势群体承担。'},
+        {label:'线索 3 · 回应',question:'怎样才能让更多地区分享全球化带来的财富？',options:['通过教育培训、基础设施建设和社会保障，提高更多人参与竞争和分享收益的能力','只要求落后地区自己适应，不提供任何支持','停止所有跨地区贸易，差距就会自动消失'],correct:0,next:'教育、基础设施和保障促进共同受益',reason:'解决分配问题不是否定全球化，而是补上能力、基础设施和保障。'}
+      ],paragraph:'全球化能够创造财富，但这些财富不会自动平均分配。拥有资本、技术、基础设施和国际竞争力的企业或地区，通常更容易先获得全球市场带来的收益。相反，缺少技能和议价能力的劳动者可能只能获得较低收入，部分地区之间的差距也可能扩大。为了让更多人分享全球化的成果，政府和社会需要通过教育培训、基础设施建设和社会保障提高弱势群体参与竞争的能力。因此，全球化是否让所有地区更富裕，不仅取决于贸易规模，还取决于收益分配和配套政策。'},
+      urbanIndustry:{label:'产业线',entry:'人口和产业集中',steps:[
+        {label:'线索 1 · 过程',question:'城市化首先怎样改变经济活动？',options:['人口、企业和消费者集中到城市，劳动力、市场和供应商更容易连接起来','人口集中后，所有地区都会同时拥有相同的产业','只要城市变大，产业就不需要任何劳动力'],correct:0,next:'劳动力、市场和供应商集中',reason:'城市化改变人口和经济活动的空间分布，使生产要素之间的联系更加紧密。'},
+        {label:'线索 2 · 影响',question:'这些要素集中之后，为什么可能促进产业发展？',options:['企业可以降低运输和沟通成本，更容易找到员工、客户和合作伙伴','集中之后，企业一定不需要面对竞争','城市越大，生产成本就一定越高且无法改变'],correct:0,next:'运输和沟通成本降低',reason:'产业集中可以提高匹配效率、减少部分交易成本，并让企业共享供应链和专业服务。'},
+        {label:'线索 3 · 结果',question:'产业发展以后，城市经济可能出现什么结果？',options:['企业扩大生产并创造更多工作机会，从而推动收入和经济发展','产业集中只会减少所有人的工作机会','城市发展与工作机会和收入没有关系'],correct:0,next:'生产扩大并创造工作机会',reason:'产业发展需要劳动者，也会创造上下游服务，因此可能形成生产、就业和收入相互推动的过程。'}
+      ],paragraph:'城市化可以通过人口和产业集中促进经济发展。人口、企业和消费者集中到城市后，劳动力、市场和供应商更容易相互连接，企业也可以降低部分运输和沟通成本。产业集中还能让企业共享供应链、专业服务和技术资源，从而提高生产效率。随着企业扩大生产，城市可能创造更多工作机会，居民收入也可能增加。因此，城市化有可能推动经济发展，但这种作用还取决于城市能否有效管理人口和产业增长。'},
+      urbanServices:{label:'公共服务线',entry:'集中提供公共服务',steps:[
+        {label:'线索 1 · 资源',question:'人口集中后，公共服务为什么可能更容易提供？',options:['学校、医院和公共交通可以服务更多人口，单位服务成本可能下降','人口越集中，公共服务就一定越少且无法改善','城市化只影响商业活动，与公共服务无关'],correct:0,next:'公共服务覆盖更多人口',reason:'人口集中使公共设施能够在更大范围内被使用，社会可以更集中地配置资源。'},
+        {label:'线索 2 · 影响',question:'公共服务改善后，怎样帮助经济发展？',options:['教育、医疗和交通改善后，劳动者的能力、健康和流动性可能提高','公共服务改善只会增加生活成本，不会影响工作','交通和教育越好，企业越不需要员工'],correct:0,next:'能力、健康和流动性提高',reason:'公共服务通过改善人的能力和生活条件，间接提高劳动效率，并帮助人们进入更多工作机会。'},
+        {label:'线索 3 · 结果',question:'能力和流动性提高后，城市可能形成什么结果？',options:['更多企业和劳动者愿意进入城市，形成产业、就业和公共服务相互促进的循环','公共服务越好，人口和企业一定会离开城市','城市发展不需要公共服务和规划'],correct:0,next:'产业、就业和服务相互促进',reason:'良好的公共服务可以提高城市吸引力，但形成良性循环仍需要规划、财政和治理能力。'}
+      ],paragraph:'城市化还可能通过集中提供公共服务促进经济发展。人口集中后，学校、医院和公共交通可以服务更多人，公共资源也更容易被集中配置。教育、医疗和交通改善后，劳动者的能力、健康和流动性可能提高，因此更容易进入合适的工作。更多企业和劳动者进入城市后，又会扩大就业和税收，为公共服务提供新的资源。这样，产业、就业和公共服务可能形成相互促进的循环，但这种循环需要合理规划和有效治理才能持续。'},
+      urbanCost:{label:'代价线',entry:'追踪城市化的成本',steps:[
+        {label:'线索 1 · 代价',question:'城市化在带来机会的同时，可能产生什么问题？',options:['住房、交通和环境压力可能增加，低收入群体也可能更难负担城市生活','城市人口增加后，所有人的生活成本一定下降','城市化只会创造机会，不会带来任何公共问题'],correct:0,next:'住房、交通和环境压力增加',reason:'城市化不是只有正面结果，人口快速集中可能让住房、交通和环境承受更大压力。'},
+        {label:'线索 2 · 影响',question:'这些压力为什么可能削弱城市化的经济收益？',options:['生活成本上升会挤压收入，拥堵和污染还可能降低工作效率与生活质量','生活成本越高，所有居民的实际收入就越高','拥堵和污染只影响游客，不会影响劳动者和企业'],correct:0,next:'生活成本上升并降低发展质量',reason:'如果城市增长没有配套住房、交通和环保政策，新增收入可能被生活成本和公共问题抵消。'},
+        {label:'线索 3 · 回应',question:'怎样让城市化更有利于长期发展？',options:['建设可负担住房、改善公共交通、保护环境，并让更多地区共享发展机会','只扩大城市规模，不需要改善基础设施','把低收入居民全部排除在城市之外'],correct:0,next:'规划城市增长并扩大共享机会',reason:'城市化需要把经济增长和生活质量联系起来，通过规划和公共政策减少增长代价。'}
+      ],paragraph:'城市化可以促进经济发展，但快速增长也可能带来住房、交通和环境压力。人口集中后，房租和生活成本可能上升，低收入群体更难负担城市生活；拥堵和污染还会降低工作效率与生活质量。如果这些代价不断增加，城市新增的收入就可能被生活成本和公共问题抵消。因此，城市化要真正促进长期发展，就需要建设可负担住房、改善公共交通、保护环境，并让更多地区共享发展机会。'},
+      advertDemand:{label:'需求线',entry:'让消费者了解产品',steps:[
+        {label:'线索 1 · 信息',question:'广告首先怎样影响消费者？',options:['广告可以介绍产品的功能和使用场景，让消费者知道市场上有哪些选择','广告出现后，消费者一定会购买所有产品','广告只会改变企业的生产方式，不会影响消费者'],correct:0,next:'消费者了解产品和选择',reason:'广告最直接的作用是传递产品信息、提高注意力，但了解产品不等于一定购买。'},
+        {label:'线索 2 · 需求',question:'更多消费者了解产品之后，可能发生什么？',options:['如果产品确实有价值，需求可能增加，企业就有动力扩大生产','只要广告增加，需求就一定无限增长','需求增加后，企业反而不需要生产产品'],correct:0,next:'有价值的产品需求增加',reason:'广告只有在产品能够满足真实需求时，才可能把注意力转化为购买和市场需求。'},
+        {label:'线索 3 · 结果',question:'需求增加后，为什么可能推动经济增长？',options:['企业扩大生产后，可能创造就业、增加销售和利润，并带动供应商发展','需求增加只会让企业停止投资和雇佣员工','只要有广告，产品就不需要质量和创新'],correct:0,next:'生产、就业和利润增加',reason:'需求通过生产、就业和利润影响经济，但前提是产品有价值、生产能够持续。'}
+      ],paragraph:'广告可以通过传递产品信息影响经济活动。它首先让消费者了解产品的功能、用途和选择，帮助他们发现可能满足自身需要的商品。如果产品确实有价值，更多消费者了解后，市场需求可能增加。需求增加会给企业扩大生产的动力，从而创造就业、增加销售和利润，并带动供应商发展。因此，广告可能推动经济增长，但它的作用取决于产品是否真正满足需求，而不是广告数量本身。'},
+      advertProduction:{label:'生产线',entry:'扩大市场需求',steps:[
+        {label:'线索 1 · 投资',question:'市场需求扩大后，企业可能先做什么？',options:['企业可能投资设备、原材料和生产能力，以满足更多订单','企业一定会停止改进产品','市场需求扩大后，企业不需要任何资源'],correct:0,next:'投入设备和资源扩大生产',reason:'稳定的需求会给企业投入资源和扩大生产的信号，但投入多少还取决于预期收益。'},
+        {label:'线索 2 · 影响',question:'企业扩大生产会怎样影响其他人和行业？',options:['企业可能招聘员工、增加订单，并促进上下游供应商发展','企业扩大生产只会减少所有就业机会','生产扩大与供应商和劳动者没有任何关系'],correct:0,next:'就业和上下游订单增加',reason:'生产扩大通常会带来对劳动者、原材料和服务的更多需求，形成行业之间的联系。'},
+        {label:'线索 3 · 结果',question:'就业和订单增加之后，为什么可能形成更大的经济活动？',options:['工资、利润和供应商收入增加后，会进一步支持消费、投资和产品改进','收入增加后，所有经济活动一定会停止','只要生产扩大，就不需要关注产品质量'],correct:0,next:'收入增加并推动消费和创新',reason:'就业和利润可以继续流入消费、投资和创新，形成广告、需求、生产和收入之间的循环。'}
+      ],paragraph:'广告带来的需求扩大，可能推动企业投入设备、原材料和生产能力。为了满足更多订单，企业可能招聘员工，增加对供应商和服务商的需求。员工工资、企业利润和供应商收入增加后，又可能支持消费、投资和产品改进。这样，广告、需求、生产、就业和利润之间就可能形成相互推动的循环。不过，如果广告制造的只是短期冲动而不是稳定需求，这种增长就很难持续。'},
+      advertConsumption:{label:'消费代价线',entry:'刺激额外消费',steps:[
+        {label:'线索 1 · 区分需求',question:'广告刺激消费时，消费者需要先区分什么？',options:['区分产品是否解决真实需要，还是只是制造了短期的购买冲动','只要广告出现，所有消费都是真实需要','广告越多，消费者就越不需要比较产品'],correct:0,next:'区分真实需要和购买冲动',reason:'经济增长不能只看消费数量，还要看消费是否有价值、是否符合真实需要。'},
+        {label:'线索 2 · 影响',question:'如果广告不断制造不必要的消费，可能带来什么问题？',options:['家庭可能过度负债，资源和包装浪费也可能增加，消费质量反而下降','消费越多，家庭负债一定越少','不必要的消费不会影响家庭和环境'],correct:0,next:'负债和资源浪费增加',reason:'当消费脱离真实需求时，短期销售可能增加，但家庭财务和环境成本也可能随之上升。'},
+        {label:'线索 3 · 结论',question:'这说明广告推动经济增长需要什么条件？',options:['广告应建立在真实需求、合理消费和有价值的产品之上，增长才更可能持续','只要广告投入足够多，任何消费都能带来长期发展','为了增长，消费者不需要考虑负债和环境代价'],correct:0,next:'真实需求和可持续消费支持增长',reason:'有价值的需求和可持续的消费，才能把短期购买转化为长期发展。'}
+      ],paragraph:'广告和消费不一定自动推动健康的经济增长。广告有时会制造购买冲动，使消费者购买并不真正需要的产品。过度消费可能增加家庭负债，也会造成资源和包装浪费，使消费数量增加却没有真正提高生活质量。为了让广告推动的经济活动更加可持续，消费者需要区分真实需求和短期冲动，企业也应提供有价值的产品。因此，广告可以促进增长，但增长是否有意义，还取决于消费的质量和长期代价。'}
+    };
+    const balanceRoutes={
+      resourceIncome:{label:'收入线',entry:'开发自然资源',steps:[
+        {label:'线索 1 · 机会',question:'资源开发首先可能带来什么经济变化？',options:['企业获得原料，地区增加就业、税收和出口收入','只要发现资源，所有居民都会永久富裕','资源开发不需要投资、技术和劳动者'],correct:0,next:'就业、税收和出口收入增加',reason:'资源开发首先可能带来收入和工作机会，但这些收益需要投资、技术和制度才能转化为长期发展。'},
+        {label:'线索 2 · 影响',question:'收入增加以后，怎样才能支持长期发展？',options:['把部分收入投入教育、基础设施和产业升级，减少对单一资源的依赖','把全部收入立即消费掉，未来就会自动更好','只依靠资源出口，不需要发展其他产业'],correct:0,next:'收入投入公共服务和产业升级',reason:'资源收入只有转化为人的能力、基础设施和多元产业，才可能在资源减少后继续发挥作用。'},
+        {label:'线索 3 · 边界',question:'为什么资源开发带来收入，仍不能保证长期发展？',options:['资源可能枯竭，价格可能波动，环境代价也可能削弱未来的生产和生活','资源越少，收入一定越高','只要出口资源，环境和产业结构就不会影响发展'],correct:0,next:'资源枯竭、价格波动和环境代价',reason:'长期发展要把短期收入与资源储备、市场价格和环境成本放在一起判断。'}
+      ],paragraph:'资源开发可以给地区带来原料、就业、税收和出口收入。收入增加后，如果政府和企业把一部分资金投入教育、基础设施和产业升级，地区就可能提高自身能力，并减少对单一资源的依赖。但是，资源可能逐渐枯竭，国际价格也可能波动，开发过程还可能造成环境损害。如果这些问题没有得到处理，短期收入就可能换来未来的发展成本。因此，资源开发只有与储蓄、产业升级和环境保护结合起来，才可能支持长期发展。'},
+      resourceIndustry:{label:'产业线',entry:'围绕资源发展产业',steps:[
+        {label:'线索 1 · 过程',question:'资源开发怎样带动资源以外的产业？',options:['原料需求会带动运输、加工、设备和服务等上下游产业','资源开发只会让一种企业获利，不会影响其他行业','只要拥有资源，就不需要发展技术和服务'],correct:0,next:'运输、加工和服务产业发展',reason:'资源开发会产生设备、运输、加工和管理等需求，因此可能形成产业链。'},
+        {label:'线索 2 · 影响',question:'产业链形成后，为什么可能增加地区收入？',options:['更多企业和岗位出现，劳动者获得工资，政府也获得税收并改善公共服务','产业链越长，劳动者就一定没有收入','企业数量增加后，教育和基础设施一定会自动改善'],correct:0,next:'企业、岗位和税收增加',reason:'产业链通过企业、就业和税收把资源活动的收益扩展到更多人和公共服务。'},
+        {label:'线索 3 · 结果',question:'怎样才能避免产业链只依赖资源繁荣？',options:['发展加工技术和多元产业，把资源收入转化为更稳定的生产能力','只出口未经加工的原料，不需要提高技术','资源价格下降时再开始准备新的产业'],correct:0,next:'加工升级并发展多元产业',reason:'提高附加值、发展多元产业，才能减少资源价格波动对地区发展的影响。'}
+      ],paragraph:'资源开发可以通过产业链带动长期发展。资源活动会产生运输、加工、设备制造和专业服务等需求，从而吸引更多企业进入并创造工作岗位。劳动者获得工资，政府获得税收，也可以把部分资源投入教育、基础设施和公共服务。但是，如果地区只出口未经加工的原料，就容易受价格波动影响，也难以积累更强的技术能力。因此，资源开发应推动加工升级和产业多元化，才能把短期资源收益转化为更稳定的发展能力。'},
+      resourceEnvironment:{label:'环境线',entry:'追踪资源开发的环境代价',steps:[
+        {label:'线索 1 · 代价',question:'资源开发可能给环境带来什么影响？',options:['采矿、伐木或开采可能造成污染、生态破坏和资源消耗','资源开发越多，环境一定越好','只要有就业，环境代价就不存在'],correct:0,next:'污染、生态破坏和资源消耗',reason:'资源开发会改变土地、水和生态系统，环境代价是判断长期发展的重要依据。'},
+        {label:'线索 2 · 影响',question:'环境损害为什么会影响未来的发展？',options:['污染可能损害健康和农业，生态破坏还会增加治理成本并减少未来收入来源','环境问题只影响动物，不会影响人和经济','治理成本越高，地区收入一定越高'],correct:0,next:'健康、农业和未来收入受到影响',reason:'环境损害会通过健康、农业、生活质量和治理支出反过来影响经济收益。'},
+        {label:'线索 3 · 回应',question:'怎样让资源开发更接近长期发展？',options:['设置环境标准、修复生态，并把资源收入投入绿色技术和替代产业','只追求开采速度，不需要环境监管','发生污染后再把责任全部交给居民承担'],correct:0,next:'环境监管、生态修复和绿色转型',reason:'长期发展需要把开发收益的一部分用于减少、修复和替代环境代价。'}
+      ],paragraph:'资源开发可能带来收入和就业，但也可能造成污染、生态破坏和资源消耗。环境损害会影响居民健康和农业生产，治理成本还会增加，并可能减少未来的收入来源。如果只计算眼前的出口和利润，就会高估资源开发的真正收益。因此，资源开发需要环境标准、生态修复和绿色技术，并把一部分资源收入投入替代产业。只有把当前收入与未来环境成本一起计算，资源开发才可能服务于长期发展。'},
+      growthServices:{label:'公共服务线',entry:'把增长转化为公共收入',steps:[
+        {label:'线索 1 · 过程',question:'经济增长首先怎样影响政府和社会？',options:['企业和居民收入增加后，税收基础可能扩大，政府拥有更多公共投入资源','经济增长后，公共收入一定会自动公平分配','只要GDP增加，政府就不需要制定任何政策'],correct:0,next:'税收基础扩大，公共投入增加',reason:'经济增长可能扩大税收来源，但公共服务是否改善还取决于政府如何使用这些资源。'},
+        {label:'线索 2 · 影响',question:'公共投入怎样改善人们的生活？',options:['教育、医疗、交通和社会保障改善后，人们的能力、健康和安全感可能提高','公共投入越多，居民就越不需要工作','公共服务与生活质量没有关系'],correct:0,next:'教育、医疗和保障改善',reason:'公共服务把经济增长的一部分转化为人的能力、健康和生活保障。'},
+        {label:'线索 3 · 边界',question:'为什么经济增长仍不能保证所有人的生活都改善？',options:['如果公共资源分配不均，低收入群体可能仍然缺少住房、教育和医疗机会','只要经济增长，所有人的生活一定同步改善','公共服务越好，社会差距一定越大'],correct:0,next:'公共服务分配影响生活改善',reason:'增长提供资源，但最终效果取决于资源是否被公平、有效地用于不同群体。'}
+      ],paragraph:'经济增长可能通过扩大税收基础，为改善公共服务提供更多资源。政府如果把这些资源投入教育、医疗、交通和社会保障，人们的能力、健康和安全感就可能提高，生活质量也会改善。但是，经济增长本身并不能保证所有人同步受益。如果公共资源分配不均，低收入群体仍可能缺少住房、教育和医疗机会。因此，增长要真正改善生活，还需要有效且公平的公共政策。'},
+      growthDistribution:{label:'分配线',entry:'追踪增长收益如何分配',steps:[
+        {label:'线索 1 · 收益',question:'经济增长带来的收益可能首先流向谁？',options:['收益可能集中在拥有资本、技术和稀缺技能的企业与劳动者手中','所有人的收入一定以相同速度增加','经济增长只会让政府获得收益'],correct:0,next:'资本、技术和高技能群体先获得更多收益',reason:'增长会创造新的财富，但不同群体拥有的资源和议价能力不同，因此收益可能先集中。'},
+        {label:'线索 2 · 影响',question:'收益分配不均会怎样影响生活？',options:['部分人的收入增长较慢，住房、教育和医疗成本可能让生活压力继续增加','收入差距越大，所有人的生活质量一定越高','只要平均收入增长，任何人的生活都不会受到影响'],correct:0,next:'部分群体收入增长慢，生活压力增加',reason:'平均数据不能代表每个人，生活成本和收入分配会决定不同群体的实际感受。'},
+        {label:'线索 3 · 回应',question:'怎样让经济增长更可能改善所有人的生活？',options:['提高教育机会和劳动者议价能力，并通过税收和公共服务分享增长收益','只宣传平均收入，不需要关注弱势群体','让增长收益完全由少数人保留'],correct:0,next:'能力提升、合理分配和公共服务共享',reason:'让更多人受益需要同时改善参与增长的能力和增长成果的分配方式。'}
+      ],paragraph:'经济增长会创造新的财富，但收益可能先集中在拥有资本、技术和稀缺技能的企业与劳动者手中。如果部分群体的收入增长较慢，而住房、教育和医疗成本不断上升，他们的生活压力仍可能增加。因此，平均收入提高并不等于所有人的生活都改善。为了让增长成果更广泛地共享，社会需要提高教育机会和劳动者的议价能力，并通过合理税收和公共服务帮助更多人分享收益。'},
+      growthQuality:{label:'生活质量线',entry:'区分增长和生活改善',steps:[
+        {label:'线索 1 · 区分',question:'为什么经济增长不一定等于生活质量提高？',options:['经济总量增加时，工作压力、污染、无偿照护和生活成本也可能增加','只要GDP增加，居民一定拥有更多休息和健康','生活质量只由商品数量决定'],correct:0,next:'财富增加但压力和成本也可能增加',reason:'经济总量只反映部分生产活动，不能自动说明健康、时间、环境和安全感。'},
+        {label:'线索 2 · 影响',question:'哪些因素会让人感到生活没有明显改善？',options:['收入增长被房价、医疗、教育和交通成本抵消，或者工作时间和压力增加','只要商场商品更多，人们就一定更幸福','污染和压力增加会自动提高生活质量'],correct:0,next:'收入增长被生活成本和压力抵消',reason:'人们感受的是可支配收入、时间、健康和环境的综合结果，而不是单一的经济总量。'},
+        {label:'线索 3 · 结果',question:'怎样判断增长是否真正改善生活？',options:['同时观察收入分配、健康、环境、休息时间和公共服务等指标','只看GDP排名，不需要了解居民实际生活','只比较消费数量，不考虑健康和环境'],correct:0,next:'用多种指标评价生活改善',reason:'真正有说服力的判断需要把经济指标和人的实际生活放在一起衡量。'}
+      ],paragraph:'经济增长不一定等于生活质量提高，因为经济总量增加时，工作压力、污染、无偿照护和生活成本也可能增加。即使收入上升，如果房价、医疗、教育和交通成本增长更快，居民的可支配收入和时间仍可能减少。与此同时，健康、环境和安全感也会影响人们对生活的判断。因此，评价增长是否改善生活，不能只看GDP和消费数量，还需要观察收入分配、健康、环境、休息时间和公共服务等多个指标。'},
+      environmentInnovation:{label:'绿色技术线',entry:'投入环境保护和绿色技术',steps:[
+        {label:'线索 1 · 投入',question:'环境保护为什么可能带来新的经济活动？',options:['环保投入会创造对清洁能源、节能设备和污染治理技术的需求','环保投入只会增加成本，不会产生任何新产业','只要保护环境，企业就不需要创新'],correct:0,next:'清洁能源和环保技术需求增加',reason:'环境问题会产生新的技术和服务需求，这些需求也可能成为产业发展的机会。'},
+        {label:'线索 2 · 影响',question:'绿色技术发展会怎样影响企业和劳动者？',options:['企业需要研发、生产和安装新设备，从而创造新的产业和技能需求','绿色技术越多，所有传统工作会立即消失','绿色产业与就业和投资没有关系'],correct:0,next:'绿色产业、投资和技能需求增加',reason:'绿色转型会改变生产方式，并通过投资、研发、制造和服务创造新的岗位。'},
+        {label:'线索 3 · 结果',question:'为什么绿色技术可能支持长期经济发展？',options:['它既能减少污染和资源浪费，也能形成新的产业、就业和竞争力','环保越严格，经济就一定停止发展','绿色技术只改善环境，不会影响生产效率'],correct:0,next:'减少环境代价并形成新的增长动力',reason:'绿色发展不是只付出成本，也可能通过创新减少浪费并创造新的长期增长动力。'}
+      ],paragraph:'环境保护不一定阻碍经济发展，因为环保投入会创造对清洁能源、节能设备和污染治理技术的需求。企业为了满足这些需求，需要研发、生产和安装新设备，从而形成新的产业、就业和技能需求。绿色技术不仅可以减少污染和资源浪费，还可能提高企业的长期竞争力。如果把环境保护看成推动创新的机会，经济发展就有可能从高消耗模式转向更可持续的增长模式。'},
+      environmentEfficiency:{label:'效率线',entry:'提高资源使用效率',steps:[
+        {label:'线索 1 · 成本',question:'企业提高环境标准时，短期可能遇到什么？',options:['企业可能需要投入设备、改造生产线，短期成本会上升','环保标准提高后，企业一定不需要任何投入','环境标准只影响消费者，不影响生产'],correct:0,next:'设备和生产线改造成本上升',reason:'环保转型通常需要前期投资，不能回避现实成本。'},
+        {label:'线索 2 · 长期影响',question:'为什么前期环保投入可能在长期减少成本？',options:['节能、节水和减少原料浪费可以降低长期运营成本，也能减少污染治理风险','前期成本越高，长期成本一定越高','资源浪费越多，企业效率一定越高'],correct:0,next:'节能减耗并降低长期风险',reason:'提高资源效率可以减少浪费和未来治理成本，因此前期投入可能形成长期回报。'},
+        {label:'线索 3 · 结论',question:'这说明环境保护和经济发展是什么关系？',options:['环保可能带来短期调整成本，但也能通过效率提升和风险降低支持长期发展','环保和经济发展完全没有关系','只要短期成本增加，环保就一定阻碍发展'],correct:0,next:'短期调整成本换取长期效率和安全',reason:'完整判断要同时看到短期成本和长期收益，而不是只看其中一面。'}
+      ],paragraph:'环境保护可能要求企业投入设备并改造生产线，因此短期成本会上升。但是，节能、节水和减少原料浪费可以降低长期运营成本，也能减少未来污染治理和法律风险。企业在改造过程中还可能发现新的生产方法，提高资源使用效率。因此，环保可能带来短期调整成本，却也可能换来长期效率、稳定性和市场竞争力，不能简单地说它一定阻碍经济发展。'},
+      environmentTransition:{label:'转型线',entry:'处理绿色转型的代价',steps:[
+        {label:'线索 1 · 冲击',question:'绿色政策推进过快时，哪些人和行业可能受到影响？',options:['高污染、高耗能行业的企业和劳动者可能面临设备淘汰、岗位变化和收入压力','绿色政策只会影响自然环境，不会影响企业和劳动者','所有行业都会同时获得相同的收益'],correct:0,next:'高耗能行业和劳动者面临转型压力',reason:'环境政策会改变生产方式，转型成本可能集中在特定行业和地区。'},
+        {label:'线索 2 · 回应',question:'怎样减少绿色转型对劳动者的冲击？',options:['提供职业培训、过渡性收入支持，并帮助企业采用清洁技术','要求劳动者自己承担全部转型成本','为了保护就业，永远不改变生产方式'],correct:0,next:'培训和支持帮助劳动者转型',reason:'公平的转型需要让受影响的人获得新技能和过渡支持，而不是只宣布目标。'},
+        {label:'线索 3 · 结果',question:'为什么公平转型有助于环境和经济同时发展？',options:['它减少转型阻力，让企业和劳动者更有能力采用绿色技术，形成更稳定的长期发展','只要提供补贴，企业就不需要改变技术','环境改善后，经济发展就不再需要劳动者'],correct:0,next:'减少阻力并实现稳定绿色发展',reason:'绿色发展要持续，既需要环境目标，也需要让企业和劳动者能够承担并参与转型。'}
+      ],paragraph:'环境保护会改变企业和劳动者的生产方式，特别是高污染、高耗能行业可能面临设备淘汰、岗位变化和收入压力。如果只提出严格目标，却把全部转型成本交给受影响的人，政策就可能遭遇较大阻力。社会需要提供职业培训、过渡性收入支持，并帮助企业采用清洁技术。这样可以减少转型对劳动者的冲击，让更多企业和劳动者有能力参与绿色发展。因此，环境保护不必阻碍经济发展，但需要公平而有计划的转型。'}
+    };
     const detectiveCaseConfigs={
       tech:{title:'科技发展一定会带来更多财富吗？',copy:'从“金钱”出发，调查科技带来的机会、风险和可能的解决办法。这里没有唯一的调查路线，你的选择会影响最后形成的观点。',prefix:['金钱','科技'],startQuestion:'你想先调查科技带来的哪一面？',startChoices:detectiveStartChoices,routes:detectiveRoutes},
       education:{title:'教育和技能培训一定能提高收入吗？',copy:'从“金钱”出发，调查教育如何改变技能、机会和收入，同时注意它的边界。',prefix:['金钱','教育'],startQuestion:'你想先调查教育影响收入的哪一面？',startChoices:[{key:'skills',label:'调查技能线',desc:'技能怎样转化为工作机会和收入？'},{key:'access',label:'调查机会线',desc:'学习资源怎样改变发展方向？'},{key:'gap',label:'调查差距线',desc:'技能培训怎样帮助更多人获得收入？'}],routes:educationRoutes},
       worktime:{title:'延长工作时间一定能增加收入吗？',copy:'从“金钱”出发，调查工作时间如何影响产出、收入和健康代价。延长时间可能带来更多回报，也可能带来需要计算的成本。',prefix:['金钱','工作时间'],startQuestion:'你想先调查延长工作时间带来的哪一面？',startChoices:[{key:'worktimeOutput',label:'调查产出线',desc:'工作时间增加后，产出怎样才可能转化为收入？'},{key:'worktimeOvertime',label:'调查加班费线',desc:'加班报酬增加，是否等于长期收入提高？'},{key:'worktimeHealth',label:'调查健康代价线',desc:'工作时间过长，为什么可能抵消收入增加？'}],routes:worktimeRoutes},
-      extreme:{title:'危险的极限运动应该被禁止吗？',copy:'从一个政策观点出发，调查运动为什么危险、主要保护谁，以及事故会带来怎样的公共后果。最后把“应该”变成有依据的判断。',prefix:['社会','极限运动'],startQuestion:'你想先调查这个政策观点的哪一面？',startChoices:[{key:'extremeDanger',label:'调查危险性线',desc:'危险的极限运动为什么危险？'},{key:'extremeProtection',label:'调查保护对象线',desc:'禁止这些危险的极限运动主要保护谁？'},{key:'extremeConsequence',label:'调查公共后果线',desc:'这些危险的极限运动可能导致什么后果？'}],routes:extremeRoutes}
+      extreme:{title:'危险的极限运动应该被禁止吗？',copy:'从一个政策观点出发，调查运动为什么危险、主要保护谁，以及事故会带来怎样的公共后果。最后把“应该”变成有依据的判断。',prefix:['社会','极限运动'],startQuestion:'你想先调查这个政策观点的哪一面？',startChoices:[{key:'extremeDanger',label:'调查危险性线',desc:'危险的极限运动为什么危险？'},{key:'extremeProtection',label:'调查保护对象线',desc:'禁止这些危险的极限运动主要保护谁？'},{key:'extremeConsequence',label:'调查公共后果线',desc:'这些危险的极限运动可能导致什么后果？'}],routes:extremeRoutes},
+      globalization:{title:'全球化一定能让所有地区更富裕吗？',copy:'从“全球市场”和“财富分配”出发，调查全球化怎样创造机会，以及为什么财富不会自动平均流向所有地区。',prefix:['财富','全球化'],startQuestion:'你想先调查全球化带来的哪一面？',startChoices:[{key:'globalMarket',label:'调查市场线',desc:'进入全球市场怎样创造更多机会？'},{key:'globalTrade',label:'调查贸易线',desc:'分工和贸易怎样转化为财富？'},{key:'globalDistribution',label:'调查分配线',desc:'为什么全球化的收益不一定平均分配？'}],routes:expansionRoutes},
+      urbanization:{title:'城市化一定能促进经济发展吗？',copy:'从“人口和产业集中”出发，调查城市化怎样创造效率和工作机会，以及增长带来的公共代价。',prefix:['发展','城市化'],startQuestion:'你想先调查城市化带来的哪一面？',startChoices:[{key:'urbanIndustry',label:'调查产业线',desc:'人口和产业集中怎样创造工作机会？'},{key:'urbanServices',label:'调查公共服务线',desc:'公共服务怎样支持城市经济发展？'},{key:'urbanCost',label:'调查代价线',desc:'住房、交通和环境压力怎样影响发展？'}],routes:expansionRoutes},
+      advertising:{title:'广告和消费一定能推动经济增长吗？',copy:'从“需求和生产”出发，调查广告怎样影响消费、就业和利润，同时判断短期消费与长期增长的区别。',prefix:['市场','广告和消费'],startQuestion:'你想先调查广告和消费带来的哪一面？',startChoices:[{key:'advertDemand',label:'调查需求线',desc:'广告怎样让真实需求转化为生产？'},{key:'advertProduction',label:'调查生产线',desc:'需求扩大后，怎样带来就业和利润？'},{key:'advertConsumption',label:'调查消费代价线',desc:'为什么消费增加不一定等于健康增长？'}],routes:expansionRoutes},
+      resources:{title:'资源开发一定能带来长期发展吗？',copy:'从资源收入出发，调查资源开发怎样带来就业和产业，同时追踪资源枯竭与环境代价。',prefix:['财富','资源开发'],startQuestion:'你想先调查资源开发带来的哪一面？',startChoices:[{key:'resourceIncome',label:'调查收入线',desc:'资源开发怎样带来就业、税收和收入？'},{key:'resourceIndustry',label:'调查产业线',desc:'资源怎样带动加工和其他产业？'},{key:'resourceEnvironment',label:'调查环境线',desc:'环境代价怎样影响未来发展？'}],routes:balanceRoutes},
+      growth:{title:'经济增长一定能改善所有人的生活吗？',copy:'从财富增加出发，调查增长怎样转化为公共服务和生活改善，以及为什么平均增长不等于人人受益。',prefix:['财富','经济增长'],startQuestion:'你想先调查经济增长带来的哪一面？',startChoices:[{key:'growthServices',label:'调查公共服务线',desc:'经济增长怎样转化为教育、医疗和保障？'},{key:'growthDistribution',label:'调查分配线',desc:'增长收益为什么不一定平均分配？'},{key:'growthQuality',label:'调查生活质量线',desc:'经济总量增加为什么不一定等于生活改善？'}],routes:balanceRoutes},
+      environment:{title:'环境保护会阻碍经济发展吗？',copy:'从环境投入出发，调查绿色技术、资源效率和公平转型怎样影响长期经济发展。',prefix:['发展','环境保护'],startQuestion:'你想先调查环境保护带来的哪一面？',startChoices:[{key:'environmentInnovation',label:'调查绿色技术线',desc:'环保投入怎样形成新的产业和就业？'},{key:'environmentEfficiency',label:'调查效率线',desc:'环保投入怎样转化为长期效率？'},{key:'environmentTransition',label:'调查转型线',desc:'怎样处理绿色转型带来的短期冲击？'}],routes:balanceRoutes}
     };
-    const detectiveCaseOrder=['tech','education','worktime'];
-    let detectiveIntroSeen=false;let detectiveCaseKey='tech';let detectiveRouteKey='';let detectiveStep=0;let detectivePath=['金钱'];let detectiveSelected=[];let detectiveStarted=false;let detectiveCompleted=false;let detectiveCompletedRoutes={tech:[],education:[],worktime:[],extreme:[]};let detectiveFileOpen=false;
+    const detectiveCaseOrder=['tech','education','worktime','globalization','urbanization','advertising','resources','growth','environment','extreme'];
+    let detectiveIntroSeen=false;let detectiveCaseKey='tech';let detectiveRouteKey='';let detectiveStep=0;let detectivePath=['金钱'];let detectiveSelected=[];let detectiveStarted=false;let detectiveCompleted=false;let detectiveCompletedRoutes={tech:[],education:[],worktime:[],extreme:[],globalization:[],urbanization:[],advertising:[],resources:[],growth:[],environment:[]};let detectiveFileOpen=false;
     const detectiveCurrentCase=()=>detectiveCaseConfigs[detectiveCaseKey]||detectiveCaseConfigs.tech;
     const detectiveCurrentRoute=()=>detectiveCurrentCase().routes[detectiveRouteKey];
     const detectiveCurrentChoices=()=>detectiveCurrentCase().startChoices;
@@ -1313,6 +1413,132 @@ const finalNounSentence=(item,value)=>{const text=String(value||'').trim();if(it
         ['后果','高危极限运动发生事故后，可能造成严重伤亡；如果事故发生在偏远山区或开放海域，搜救行动还会消耗大量公共资金。'],
         ['放大机制','由于距离遥远、环境复杂，搜救需要更多时间、设备和人员，因此一次个人冒险可能转化为更大的社会成本。'],
         ['结论','当个人选择可能造成可避免的伤亡，并把风险和成本转移给公众时，社会就有理由限制相关项目。']
+      ],
+      globalMarket:[
+        ['机会','全球化可以让企业和地区接触更大的市场以及更多消费者。'],
+        ['影响','市场扩大后，成功的企业可能获得更多订单，进而扩大生产、雇佣员工并增加收入。'],
+        ['结果','生产和就业增长还可能带动相关服务和基础设施的发展。'],
+        ['边界','但是，不同地区在教育、交通、技术和企业竞争力方面存在差异，全球市场带来的机会并不会自动平均分配。'],
+        ['总结','因此，全球化可能创造更多财富，但要让更多地区真正受益，还需要提高它们参与市场竞争的能力。']
+      ],
+      globalTrade:[
+        ['分工','跨地区贸易可以让不同地区根据自身优势进行分工，再交换彼此需要的产品和服务。'],
+        ['影响','分工扩大生产规模，也会促进企业之间的竞争，因此部分产品的成本可能下降，消费者可以获得更多选择。'],
+        ['结果','企业销售增加后，可能获得更多利润，并通过工资、投资和税收把部分收益带入社会。'],
+        ['边界','不过，收益能否公平流动，还取决于劳动者的议价能力和社会制度。'],
+        ['总结','因此，贸易不只是交换商品，还可能推动生产、就业和公共服务的发展。']
+      ],
+      globalDistribution:[
+        ['条件','全球化能够创造财富，但拥有资本、技术、基础设施和国际竞争力的企业或地区通常更容易先获得收益。'],
+        ['影响','缺少技能和议价能力的劳动者可能只能获得较低收入，部分地区之间的差距也可能扩大。'],
+        ['回应','为了让更多人分享全球化的成果，政府和社会需要提供教育培训、基础设施和社会保障。'],
+        ['过程','这些措施可以提高弱势群体参与竞争的能力，减少他们被排除在新市场之外的风险。'],
+        ['总结','因此，全球化是否让所有地区更富裕，不仅取决于贸易规模，还取决于收益分配和配套政策。']
+      ],
+      urbanIndustry:[
+        ['过程','城市化可以通过人口和产业集中促进经济发展。人口、企业和消费者集中后，劳动力、市场和供应商更容易相互连接。'],
+        ['影响','企业因此可以降低部分运输和沟通成本，并共享供应链、专业服务和技术资源。'],
+        ['结果','随着企业扩大生产，城市可能创造更多工作机会，居民收入也可能增加。'],
+        ['边界','不过，这种作用还取决于城市能否有效管理人口和产业增长。'],
+        ['总结','因此，人口和产业集中可能提高效率，并通过就业和收入推动经济发展。']
+      ],
+      urbanServices:[
+        ['资源','城市化可以让学校、医院和公共交通服务更多人，公共资源也更容易被集中配置。'],
+        ['影响','教育、医疗和交通改善后，劳动者的能力、健康和流动性可能提高，因此更容易进入合适的工作。'],
+        ['结果','更多企业和劳动者进入城市后，会扩大就业和税收，为公共服务提供新的资源。'],
+        ['过程','这样，产业、就业和公共服务就可能形成相互促进的循环。'],
+        ['总结','但是，这种循环需要合理规划和有效治理才能持续。']
+      ],
+      urbanCost:[
+        ['代价','城市化可以促进经济发展，但快速增长也可能带来住房、交通和环境压力。'],
+        ['影响','房租和生活成本上升会让低收入群体更难负担城市生活，拥堵和污染还会降低工作效率与生活质量。'],
+        ['结果','如果这些代价不断增加，城市新增的收入就可能被生活成本和公共问题抵消。'],
+        ['回应','因此，城市发展需要可负担住房、公共交通、环境保护和更公平的区域发展政策。'],
+        ['总结','只有把经济增长和生活质量放在一起考虑，城市化才更可能带来长期发展。']
+      ],
+      advertDemand:[
+        ['信息','广告可以介绍产品的功能、用途和使用场景，让消费者了解市场上有哪些选择。'],
+        ['影响','如果产品确实有价值，更多消费者了解后，市场需求可能增加。'],
+        ['结果','需求增加会给企业扩大生产的动力，从而创造就业、增加销售和利润，并带动供应商发展。'],
+        ['边界','不过，广告只有在产品真正满足需求时，才可能把注意力转化为持续的购买。'],
+        ['总结','因此，广告可能推动经济增长，但它的作用取决于产品价值，而不是广告数量本身。']
+      ],
+      advertProduction:[
+        ['投资','广告带来的需求扩大，可能推动企业投入设备、原材料和生产能力。'],
+        ['影响','为了满足更多订单，企业可能招聘员工，增加对供应商和服务商的需求。'],
+        ['结果','员工工资、企业利润和供应商收入增加后，又可能支持消费、投资和产品改进。'],
+        ['边界','不过，如果广告制造的只是短期冲动而不是稳定需求，这种增长就很难持续。'],
+        ['总结','因此，广告、需求、生产、就业和利润可能形成循环，但循环需要真实而稳定的市场需求。']
+      ],
+      advertConsumption:[
+        ['区分','广告有时会制造购买冲动，使消费者购买并不真正需要的产品。'],
+        ['影响','过度消费可能增加家庭负债，也会造成资源和包装浪费。'],
+        ['结果','这样一来，消费数量虽然增加，却不一定真正提高生活质量，短期销售也可能带来长期代价。'],
+        ['回应','消费者需要区分真实需求和短期冲动，企业也应提供有价值、可持续的产品。'],
+        ['总结','因此，广告可以促进增长，但增长是否有意义，还取决于消费的质量和长期代价。']
+      ],
+      resourceIncome:[
+        ['机会','资源开发可以给地区带来原料、就业、税收和出口收入。'],
+        ['影响','如果政府和企业把一部分资金投入教育、基础设施和产业升级，地区就可能提高自身能力。'],
+        ['边界','但是，资源可能逐渐枯竭，国际价格也可能波动，开发过程还可能造成环境损害。'],
+        ['结果','如果这些问题没有得到处理，短期收入就可能换来未来的发展成本。'],
+        ['总结','因此，资源开发只有与储蓄、产业升级和环境保护结合起来，才可能支持长期发展。']
+      ],
+      resourceIndustry:[
+        ['过程','资源开发会产生运输、加工、设备制造和专业服务等需求，从而形成产业链。'],
+        ['影响','更多企业和岗位出现后，劳动者获得工资，政府也获得税收并可以改善公共服务。'],
+        ['边界','但是，如果地区只出口未经加工的原料，就容易受价格波动影响，也难以积累技术能力。'],
+        ['回应','因此，资源开发需要推动加工升级和产业多元化。'],
+        ['总结','只有这样，短期资源收益才可能转化为更稳定的发展能力。']
+      ],
+      resourceEnvironment:[
+        ['代价','资源开发可能造成污染、生态破坏和资源消耗。'],
+        ['影响','环境损害会影响居民健康和农业生产，治理成本还会增加，并可能减少未来的收入来源。'],
+        ['边界','如果只计算眼前的出口和利润，就会高估资源开发的真正收益。'],
+        ['回应','因此，资源开发需要环境标准、生态修复和绿色技术，并把一部分收入投入替代产业。'],
+        ['总结','只有把当前收入与未来环境成本一起计算，资源开发才可能服务于长期发展。']
+      ],
+      growthServices:[
+        ['过程','经济增长可能扩大税收基础，为改善公共服务提供更多资源。'],
+        ['影响','如果政府把资源投入教育、医疗、交通和社会保障，人们的能力、健康和安全感就可能提高。'],
+        ['结果','公共服务改善后，居民的生活质量可能得到提升。'],
+        ['边界','但是，如果公共资源分配不均，低收入群体仍可能缺少住房、教育和医疗机会。'],
+        ['总结','因此，增长要真正改善生活，还需要有效且公平的公共政策。']
+      ],
+      growthDistribution:[
+        ['收益','经济增长会创造新的财富，但收益可能先集中在拥有资本、技术和稀缺技能的群体手中。'],
+        ['影响','如果部分群体收入增长较慢，而住房、教育和医疗成本不断上升，他们的生活压力仍可能增加。'],
+        ['边界','因此，平均收入提高并不等于所有人的生活都改善。'],
+        ['回应','社会需要提高教育机会和劳动者的议价能力，并通过合理税收和公共服务帮助更多人分享收益。'],
+        ['总结','只有让更多人参与增长并分享成果，经济增长才更可能改善所有人的生活。']
+      ],
+      growthQuality:[
+        ['区分','经济总量增加时，工作压力、污染、无偿照护和生活成本也可能增加。'],
+        ['影响','即使收入上升，如果房价、医疗、教育和交通成本增长更快，居民的可支配收入和时间仍可能减少。'],
+        ['结果','健康、环境和安全感也会影响人们对生活的判断。'],
+        ['回应','因此，评价增长要同时观察收入分配、健康、环境、休息时间和公共服务。'],
+        ['总结','经济增长只有转化为更好的实际生活，才可以说真正改善了人们的生活。']
+      ],
+      environmentInnovation:[
+        ['投入','环境保护会创造对清洁能源、节能设备和污染治理技术的需求。'],
+        ['影响','企业为了满足这些需求，需要研发、生产和安装新设备，从而形成新的产业、就业和技能需求。'],
+        ['结果','绿色技术既可以减少污染和资源浪费，也可能提高企业的长期竞争力。'],
+        ['过程','经济发展因此有可能从高消耗模式转向更可持续的增长模式。'],
+        ['总结','环境保护不一定阻碍经济发展，也可能成为推动创新和长期发展的机会。']
+      ],
+      environmentEfficiency:[
+        ['成本','环境保护可能要求企业投入设备并改造生产线，因此短期成本会上升。'],
+        ['影响','节能、节水和减少原料浪费可以降低长期运营成本，也能减少未来污染治理和法律风险。'],
+        ['过程','企业在改造过程中还可能发现新的生产方法，提高资源使用效率。'],
+        ['结果','前期环保投入可能换来长期效率、稳定性和市场竞争力。'],
+        ['总结','因此，不能只看环保的短期成本，还要计算它对长期发展的作用。']
+      ],
+      environmentTransition:[
+        ['冲击','绿色转型可能让高污染、高耗能行业面临设备淘汰、岗位变化和收入压力。'],
+        ['影响','如果全部转型成本由受影响的劳动者承担，政策就可能遭遇较大阻力。'],
+        ['回应','社会需要提供职业培训、过渡性收入支持，并帮助企业采用清洁技术。'],
+        ['结果','这些措施可以减少转型对劳动者的冲击，让更多人有能力参与绿色发展。'],
+        ['总结','环境保护不必阻碍经济发展，但需要公平而有计划的转型。']
       ]
     };
     const detectiveEnglishParagraphs={
@@ -1327,7 +1553,25 @@ const finalNounSentence=(item,value)=>{const text=String(value||'').trim();if(it
       worktimeHealth:'Working longer hours may first reduce time for rest and cause fatigue to accumulate. As fatigue builds up, concentration and work efficiency may decline, mistakes may increase, and long-term health risks may rise. Lower efficiency reduces effective output, while medical expenses and lost opportunities to learn new skills create additional costs. As a result, short-term additional wages may be offset by losses in efficiency and health. Therefore, we should not judge longer working hours only by working time and current income; we should also consider efficiency, health, and future development opportunities.',
       extremeDanger:'Unprotected free solo climbing, wingsuit flying, and similar high-risk activities place extremely demanding requirements on physical fitness, environmental judgment, and technical control. Because the risk is also affected by equipment, weather, terrain, and unexpected events, participants cannot fully control it simply by being careful. Therefore, activities that lack protection, involve extreme risks, and are difficult to regulate should be banned or strictly restricted rather than treating every extreme sport in the same way.',
       extremeProtection:'Banning or strictly restricting high-risk extreme sports is mainly intended to protect untrained amateurs, especially young people who are easily influenced by social media. Commercial algorithms may present dangerous stunts as an easy way to gain attention and may encourage people without professional preparation to imitate them. When accidents occur, rescue operations can also put rescuers at risk and use public resources. Therefore, the issue is not only a matter of personal choice.',
-      extremeConsequence:'Accidents in high-risk extreme sports can cause serious injuries or deaths. When they occur in remote mountains or open waters, rescue operations may also require large amounts of public money. Because these environments are difficult to reach, rescue requires more time, equipment, and personnel, so one person’s risky choice can create a wider social cost. When a personal choice may cause preventable harm and transfer risks and costs to the public, society has a reason to restrict the activity. Therefore, extreme sports that are highly dangerous and difficult to regulate should be banned or strictly restricted.'
+      extremeConsequence:'Accidents in high-risk extreme sports can cause serious injuries or deaths. When they occur in remote mountains or open waters, rescue operations may also require large amounts of public money. Because these environments are difficult to reach, rescue requires more time, equipment, and personnel, so one person’s risky choice can create a wider social cost. When a personal choice may cause preventable harm and transfer risks and costs to the public, society has a reason to restrict the activity. Therefore, extreme sports that are highly dangerous and difficult to regulate should be banned or strictly restricted.',
+      globalMarket:'Globalization can give companies and regions access to larger markets and more consumers. As markets expand, successful companies may receive more orders, expand production, hire more workers, and increase their income. Growth in production and employment can also support related services and infrastructure. However, opportunities in the global market are not distributed automatically because regions differ in education, transport, technology, and competitiveness. Therefore, globalization may create more wealth, but regions need stronger capabilities if more people are to benefit.',
+      globalTrade:'Cross-regional trade allows different regions to specialize according to their strengths and exchange the products and services they need. Specialization can increase the scale of production and encourage competition, so some costs may fall and consumers may have more choices. As sales increase, companies may earn more profits and transfer part of the benefits to society through wages, investment, and taxes. However, whether the benefits are shared fairly also depends on workers’ bargaining power and social institutions. Trade can therefore support production, employment, and public services, but its gains do not flow automatically to everyone.',
+      globalDistribution:'Globalization can create wealth, but companies and regions with capital, technology, infrastructure, and international competitiveness are usually more likely to benefit first. Workers with fewer skills and less bargaining power may receive lower incomes, and regional gaps may become larger. To help more people share the gains, governments and societies need education and training, infrastructure, and social protection. These measures can improve disadvantaged groups’ ability to participate in competition and reduce the risk of exclusion. Therefore, whether globalization makes all regions richer depends not only on trade volume but also on distribution and supporting policies.',
+      urbanIndustry:'Urbanization can promote economic development by concentrating people and industries. When workers, companies, consumers, and suppliers are closer together, firms can reduce some transport and communication costs and share supply chains, professional services, and technology. As companies expand production, cities may create more jobs and residents’ incomes may rise. However, this effect depends on whether cities can manage population and industrial growth effectively. Population and industrial concentration can therefore improve efficiency and support development through employment and income.',
+      urbanServices:'Urbanization can also support development by making it easier to provide public services in one place. Schools, hospitals, and public transport can serve more people, while education, health care, and mobility can improve workers’ abilities and access to jobs. As more companies and workers enter a city, employment and tax revenue may expand and provide new resources for public services. Industry, employment, and services can therefore form a mutually reinforcing cycle. However, this cycle requires sound planning and effective governance to continue.',
+      urbanCost:'Urbanization can promote economic development, but rapid growth may also create pressure on housing, transport, and the environment. Rising rents and living costs can make city life harder for low-income groups, while congestion and pollution can reduce productivity and quality of life. If these costs continue to rise, the new income created by cities may be offset by social and environmental problems. Cities therefore need affordable housing, public transport, environmental protection, and more balanced regional development. Urbanization is more likely to support long-term development when economic growth and quality of life are considered together.',
+      advertDemand:'Advertising can influence economic activity by explaining a product’s functions, uses, and possible choices. If a product genuinely provides value, more consumers may learn about it and market demand may increase. Greater demand can encourage companies to expand production, create jobs, increase sales and profits, and support suppliers. However, advertising can turn attention into lasting purchases only when the product meets real needs. Advertising may therefore promote economic growth, but its effect depends on the value of the product rather than on the amount of advertising itself.',
+      advertProduction:'Advertising can expand demand and encourage companies to invest in equipment, materials, and production capacity. To meet more orders, firms may hire workers and increase demand for suppliers and services. Higher wages, profits, and supplier income may then support consumption, investment, and product improvement. However, if advertising creates only short-term impulses instead of stable demand, this growth is unlikely to last. Advertising, demand, production, employment, and profits can form a cycle, but the cycle requires real and stable market demand.',
+      advertConsumption:'Advertising and consumption do not automatically create healthy economic growth. Advertising can sometimes create buying impulses and encourage consumers to purchase products they do not really need. Excessive consumption may increase household debt and create waste in resources and packaging. As a result, consumption may increase without improving quality of life, while short-term sales may create long-term costs. Consumers need to distinguish real needs from temporary impulses, and companies should offer valuable and sustainable products. Advertising can promote growth, but the meaning of that growth depends on the quality and long-term cost of consumption.',
+      resourceIncome:'Resource development can bring raw materials, jobs, tax revenue, and export income to a region. If governments and companies invest part of this income in education, infrastructure, and industrial upgrading, the region may strengthen its capabilities and reduce dependence on one resource. However, resources may be depleted, international prices may fluctuate, and extraction may damage the environment. If these problems are ignored, short-term income may create future development costs. Therefore, resource development can support long-term development only when it is combined with saving, industrial upgrading, and environmental protection.',
+      resourceIndustry:'Resource development can support long-term development by creating demand for transport, processing, equipment, and professional services. More companies and jobs can appear, workers can earn wages, and governments can collect taxes to improve public services. However, a region that only exports unprocessed resources remains vulnerable to price changes and may fail to develop stronger technology. Resource development should therefore promote processing and industrial diversification. Only in this way can short-term resource income become a more stable development capability.',
+      resourceEnvironment:'Resource development may cause pollution, ecological damage, and resource depletion. Environmental damage can harm public health and agriculture, increase the cost of cleanup, and reduce future sources of income. If people calculate only current exports and profits, they will overestimate the true benefits of extraction. Resource development therefore needs environmental standards, ecological restoration, and green technology, while part of the income should support alternative industries. It can serve long-term development only when current income is considered together with future environmental costs.',
+      growthServices:'Economic growth may expand the tax base and provide more resources for public services. If governments invest these resources in education, health care, transport, and social security, people’s abilities, health, and sense of security may improve. Public services can therefore raise quality of life. However, if public resources are distributed unfairly, low-income groups may still lack housing, education, and medical opportunities. Growth can truly improve people’s lives only when it is supported by effective and fair public policies.',
+      growthDistribution:'Economic growth creates new wealth, but the gains may first concentrate among companies and workers with capital, technology, and scarce skills. If some groups’ incomes grow slowly while housing, education, and health-care costs rise, their pressure may continue. Higher average income therefore does not mean that everyone’s life has improved. Society needs to expand educational opportunities and workers’ bargaining power, and use fair taxation and public services to share the gains. Growth is more likely to improve everyone’s lives when more people can participate in it and benefit from its results.',
+      growthQuality:'Economic growth does not necessarily mean higher quality of life because total production may rise together with work pressure, pollution, unpaid care work, and living costs. Even when income increases, people may have less disposable income and time if housing, medical, education, and transport costs rise faster. Health, the environment, and a sense of security also shape people’s judgments about life. Therefore, growth should be evaluated through income distribution, health, the environment, free time, and public services as well as economic output. Growth truly improves life only when it produces better everyday conditions.',
+      environmentInnovation:'Environmental protection can create demand for clean energy, energy-saving equipment, and pollution-control technology. To meet this demand, companies need to research, produce, and install new equipment, creating new industries, jobs, and skill requirements. Green technology can reduce pollution and resource waste while improving companies’ long-term competitiveness. Economic development may therefore move from a high-consumption model toward more sustainable growth. Environmental protection does not necessarily block development; it can also create opportunities for innovation and long-term progress.',
+      environmentEfficiency:'Environmental protection may require companies to invest in equipment and modify production lines, so costs may rise in the short term. However, saving energy and water and reducing material waste can lower operating costs over time and reduce future cleanup and legal risks. Companies may also discover more efficient production methods during the transition. Early environmental investment may therefore bring long-term efficiency, stability, and competitiveness. We should not judge environmental protection only by its short-term cost.',
+      environmentTransition:'A green transition may force high-pollution and energy-intensive industries to replace equipment, change jobs, and deal with income pressure. If all the costs are transferred to affected workers, the policy may face strong resistance. Society needs to provide vocational training and temporary income support, while helping companies adopt clean technology. These measures can reduce the transition’s harm and give more people the ability to participate in green development. Environmental protection does not have to block economic development, but it requires a fair and planned transition.'
     };
     const detectiveEnglishPaths={
       wealth:'Money → Technology → Use new technology → Higher efficiency → Lower costs → Higher profits and further R&D',
@@ -1341,7 +1585,25 @@ const finalNounSentence=(item,value)=>{const text=String(value||'').trim();if(it
       worktimeHealth:'Money → Longer working hours → Less rest → Fatigue and lower efficiency → Costs may offset income',
       extremeDanger:'Society → Extreme sports → Limited protection → Severe risk → Ban or strict restriction',
       extremeProtection:'Society → Extreme sports → Social-media imitation → Untrained participants → Public responsibility',
-      extremeConsequence:'Society → Extreme sports → Serious accidents → Rescue costs and risks → Policy restriction'
+      extremeConsequence:'Society → Extreme sports → Serious accidents → Rescue costs and risks → Policy restriction',
+      globalMarket:'Wealth → Globalization → Larger markets → More orders and production → Jobs and income → Unequal ability to benefit',
+      globalTrade:'Wealth → Globalization → Specialization and trade → Lower costs and more choices → Wages, investment, and taxes',
+      globalDistribution:'Wealth → Globalization → Capital and technology → Unequal gains → Education, infrastructure, and social protection',
+      urbanIndustry:'Development → Urbanization → Population and industry concentration → Lower connection costs → Jobs and income',
+      urbanServices:'Development → Urbanization → Concentrated public services → Better ability and mobility → Jobs, tax revenue, and services',
+      urbanCost:'Development → Urbanization → Housing, transport, and environmental pressure → Lower quality of life → Better planning',
+      advertDemand:'Market → Advertising → Product information → Real demand → Production, jobs, and profits',
+      advertProduction:'Market → Advertising → Larger demand → Investment and production → Jobs, income, and innovation',
+      advertConsumption:'Market → Advertising → Buying impulses → Debt and waste → Sustainable consumption',
+      resourceIncome:'Wealth → Resource development → Jobs and tax revenue → Public investment → Depletion and environmental costs',
+      resourceIndustry:'Wealth → Resource development → Processing and services → Jobs and taxes → Industrial diversification',
+      resourceEnvironment:'Wealth → Resource development → Pollution and ecological damage → Health and future income → Environmental regulation',
+      growthServices:'Wealth → Economic growth → Tax revenue → Education, health care, and security → Better quality of life',
+      growthDistribution:'Wealth → Economic growth → Unequal gains → Living pressure and inequality → Fair opportunities and public services',
+      growthQuality:'Wealth → Economic growth → Income, time, health, and environment → Multiple measures of life quality',
+      environmentInnovation:'Development → Environmental protection → Green technology → New industries and jobs → Sustainable growth',
+      environmentEfficiency:'Development → Environmental standards → Short-term investment → Lower waste and long-term risk → Stable growth',
+      environmentTransition:'Development → Green transition → Industry and job changes → Training and support → Fair sustainable development'
     };
     // 先使用真题类型练习；确定目标考试后，只需替换这里的题目文本和来源信息。
     const detectiveTransferBank={
@@ -1364,6 +1626,36 @@ const finalNounSentence=(item,value)=>{const text=String(value||'').trim();if(it
         {type:'写作迁移题',title:'极限运动与公共安全',prompt:'Should high-risk extreme sports be banned or strictly regulated?',chain:'高危项目 → 事故风险 → 公共代价 → 政策限制'},
         {type:'口语迁移题',title:'为什么限制高危运动？',prompt:'Who should be protected from dangerous extreme sports, and why?',chain:'社交媒体模仿 → 青少年和业余爱好者 → 公共责任'},
         {type:'综合讨论题',title:'个人自由与公共责任',prompt:'Some people believe that people should be free to choose extreme sports, while others think that dangerous activities should be restricted. Discuss both views and give your opinion.',chain:'个人选择 + 公共风险 → 范围限定 → 综合判断'}
+      ],
+      globalization:[
+        {type:'写作迁移题',title:'全球化与共同富裕',prompt:'Does globalization make all regions richer?',chain:'全球市场 → 贸易和生产 → 财富机会 → 分配与配套政策'},
+        {type:'口语迁移题',title:'全球化带来的机会',prompt:'How can globalization create jobs and income?',chain:'更大市场 → 更多订单 → 生产和就业'},
+        {type:'综合讨论题',title:'全球化的收益与差距',prompt:'Some people benefit greatly from globalization, while others are left behind. Discuss both views.',chain:'财富创造 + 收益分配 → 教育、基础设施和保障'}
+      ],
+      urbanization:[
+        {type:'写作迁移题',title:'城市化与经济发展',prompt:'Does urbanization always promote economic development?',chain:'人口集中 → 产业集中 → 效率和就业 → 规划与公共服务'},
+        {type:'口语迁移题',title:'城市为什么吸引工作机会？',prompt:'Why do cities often create more job opportunities?',chain:'劳动力和市场集中 → 成本降低 → 产业发展'},
+        {type:'综合讨论题',title:'城市增长的代价',prompt:'What are the benefits and costs of rapid urbanization?',chain:'产业和公共服务 + 住房、交通和环境压力'}
+      ],
+      advertising:[
+        {type:'写作迁移题',title:'广告与经济增长',prompt:'Does advertising always promote economic growth?',chain:'广告 → 需求 → 生产 → 就业和利润'},
+        {type:'口语迁移题',title:'广告怎样影响消费？',prompt:'How does advertising influence what people buy?',chain:'产品信息 → 注意力 → 真实需求或购买冲动'},
+        {type:'综合讨论题',title:'消费增长是否等于发展？',prompt:'Is increasing consumption always good for the economy and society?',chain:'销售增长 + 负债、浪费和生活质量 → 可持续消费'}
+      ],
+      resources:[
+        {type:'写作迁移题',title:'资源开发与长期发展',prompt:'Does natural resource development always lead to long-term development?',chain:'资源收入 → 产业升级 → 环境代价 → 长期判断'},
+        {type:'口语迁移题',title:'资源收入怎样发挥作用？',prompt:'How can a region use resource income to support its future?',chain:'资源收入 → 教育、基础设施和产业多元化'},
+        {type:'综合讨论题',title:'资源开发的收益与代价',prompt:'Discuss the benefits and environmental costs of developing natural resources.',chain:'就业和收入 + 资源枯竭和污染 → 绿色转型'}
+      ],
+      growth:[
+        {type:'写作迁移题',title:'经济增长与生活改善',prompt:'Does economic growth improve the lives of all people?',chain:'财富增加 → 公共服务和收入分配 → 实际生活'},
+        {type:'口语迁移题',title:'增长怎样改善生活？',prompt:'How can economic growth improve people’s quality of life?',chain:'税收增加 → 教育、医疗和保障'},
+        {type:'综合讨论题',title:'平均收入与真实生活',prompt:'Is higher average income enough to show that people are living better?',chain:'平均增长 + 分配、成本和健康 → 多维评价'}
+      ],
+      environment:[
+        {type:'写作迁移题',title:'环保与经济发展',prompt:'Does environmental protection hinder economic development?',chain:'环保投入 → 绿色技术 → 效率、产业和就业'},
+        {type:'口语迁移题',title:'绿色技术的作用',prompt:'How can green technology support economic development?',chain:'清洁技术 → 新产业和岗位 → 可持续增长'},
+        {type:'综合讨论题',title:'绿色转型的成本',prompt:'How can society balance environmental protection with economic development?',chain:'短期转型压力 + 培训和支持 → 公平转型'}
       ]
     };
     const detectiveTransferRouteQuestions={
@@ -1386,6 +1678,36 @@ const finalNounSentence=(item,value)=>{const text=String(value||'').trim();if(it
         extremeDanger:{type:'写作迁移题',title:'高危运动的风险',prompt:'Why should some extreme sports be banned or strictly restricted?',chain:'防护不足 → 判断失误 → 致命风险 → 政策限制'},
         extremeProtection:{type:'写作迁移题',title:'保护谁？',prompt:'Why should society protect young people and untrained amateurs from dangerous activities?',chain:'社交媒体模仿 → 缺乏训练 → 事故风险 → 公共责任'},
         extremeConsequence:{type:'写作迁移题',title:'个人选择与公共代价',prompt:'Should personal freedom be limited when risky activities create public costs?',chain:'个人选择 → 事故 → 搜救成本和救援风险 → 社会限制'}
+      },
+      globalization:{
+        globalMarket:{type:'写作迁移题',title:'全球市场与地区发展',prompt:'How can access to global markets improve a region’s economy?',chain:'全球市场 → 订单增加 → 生产和就业'},
+        globalTrade:{type:'写作迁移题',title:'贸易怎样创造财富？',prompt:'Why can international trade create wealth?',chain:'优势分工 → 成本下降和选择增加 → 工资、投资和税收'},
+        globalDistribution:{type:'写作迁移题',title:'全球化与收入差距',prompt:'Why does globalization not benefit all regions equally?',chain:'资本和技术 → 收益集中 → 教育、基础设施和社会保障'}
+      },
+      urbanization:{
+        urbanIndustry:{type:'写作迁移题',title:'人口集中与产业发展',prompt:'How can urbanization create more job opportunities?',chain:'人口和产业集中 → 连接成本降低 → 生产和就业'},
+        urbanServices:{type:'写作迁移题',title:'公共服务与城市发展',prompt:'How do public services support urban economic development?',chain:'教育、医疗和交通 → 能力和流动性 → 就业和税收'},
+        urbanCost:{type:'写作迁移题',title:'城市化的代价',prompt:'What problems can rapid urbanization cause?',chain:'人口集中 → 住房、交通和环境压力 → 规划回应'}
+      },
+      advertising:{
+        advertDemand:{type:'写作迁移题',title:'广告与真实需求',prompt:'How can advertising turn product information into economic activity?',chain:'产品信息 → 真实需求 → 生产、就业和利润'},
+        advertProduction:{type:'写作迁移题',title:'需求与生产循环',prompt:'How can advertising support employment and innovation?',chain:'需求扩大 → 投资和生产 → 工资、利润和创新'},
+        advertConsumption:{type:'写作迁移题',title:'消费与长期发展',prompt:'Why is more consumption not always better for society?',chain:'购买冲动 → 负债和浪费 → 可持续消费'}
+      },
+      resources:{
+        resourceIncome:{type:'写作迁移题',title:'资源收入与公共投资',prompt:'How can resource income support long-term development?',chain:'资源收入 → 教育、基础设施和产业升级'},
+        resourceIndustry:{type:'写作迁移题',title:'资源与产业多元化',prompt:'Why should resource-rich regions develop processing industries?',chain:'资源 → 加工和服务 → 技术与稳定收入'},
+        resourceEnvironment:{type:'写作迁移题',title:'资源开发与环境成本',prompt:'Why must environmental costs be included when judging resource development?',chain:'开发 → 污染和生态损害 → 健康、农业和未来收入'}
+      },
+      growth:{
+        growthServices:{type:'写作迁移题',title:'增长与公共服务',prompt:'How can economic growth improve public services?',chain:'税收基础扩大 → 教育、医疗和保障 → 生活质量'},
+        growthDistribution:{type:'写作迁移题',title:'增长与收入分配',prompt:'Why does economic growth not benefit all groups equally?',chain:'资本和技能 → 收益集中 → 公平机会和公共服务'},
+        growthQuality:{type:'写作迁移题',title:'增长与生活质量',prompt:'Why is economic output not enough to measure people’s well-being?',chain:'收入、时间、健康和环境 → 多维生活质量'}
+      },
+      environment:{
+        environmentInnovation:{type:'写作迁移题',title:'环保与绿色产业',prompt:'How can environmental protection create new economic opportunities?',chain:'环保投入 → 绿色技术 → 新产业和就业'},
+        environmentEfficiency:{type:'写作迁移题',title:'环保与资源效率',prompt:'How can environmental investment reduce long-term costs?',chain:'前期投入 → 节能减耗 → 长期效率和竞争力'},
+        environmentTransition:{type:'写作迁移题',title:'公平绿色转型',prompt:'How can society protect workers during a green transition?',chain:'行业变化 → 培训和收入支持 → 稳定绿色发展'}
       }
     };
     const detectiveResultParagraph=key=>(detectiveResultSentences[key]||[]).map(item=>item[1]).join('');
@@ -1583,9 +1905,9 @@ const finalNounSentence=(item,value)=>{const text=String(value||'').trim();if(it
     ];
     document.querySelectorAll('[data-paragraph-route]').forEach(button=>button.addEventListener('click',()=>{const route=Number(button.dataset.paragraphRoute);const item=paragraphRouteTargets[route];const target=$(item.id);const available=route===0?paragraphStarted:route===1?paragraphQaIndex>=paragraphQaItems.length:route===2?paragraphViewStarted:paragraphFinished;let destination=target;if(!available){if(route===0)destination=$('paragraphIntro');else if(route===1)destination=$('paragraphDraft');else if(route===2)destination=paragraphQaIndex>=paragraphQaItems.length?$('paragraphChineseReady'):$('paragraphBody');else destination=paragraphViewStarted?$('paragraphEnglish'):paragraphQaIndex>=paragraphQaItems.length?$('paragraphChineseReady'):$('paragraphBody')}$('paragraphRouteNotice').hidden=available;$('paragraphRouteNotice').textContent=available?'':item.locked;destination.scrollIntoView({behavior:'smooth',block:'center'})}));
     syncParagraphRoute();
-    const restoreSelectedParagraphState=()=>{const saved=readPageState();if(saved?.view==='paragraph'&&saved.key==='detective'){const target=document.querySelector('[data-view="paragraph"][data-nav-key="detective"]');if(target)target.click();detectiveIntroSeen=Boolean(saved.detectiveIntroSeen);detectiveCaseKey=saved.detectiveCaseKey&&detectiveCaseConfigs[saved.detectiveCaseKey]?saved.detectiveCaseKey:'tech';detectiveRouteKey=saved.detectiveRouteKey||'';detectiveStep=Number(saved.detectiveStep||0);detectivePath=Array.isArray(saved.detectivePath)&&saved.detectivePath.length?saved.detectivePath:[...detectiveCurrentCase().prefix];detectiveSelected=Array.isArray(saved.detectiveSelected)?saved.detectiveSelected:[];detectiveStarted=Boolean(saved.detectiveStarted);detectiveCompleted=Boolean(saved.detectiveCompleted);detectiveCompletedRoutes=saved.detectiveCompletedRoutes&&typeof saved.detectiveCompletedRoutes==='object'?{tech:[],education:[],worktime:[],extreme:[],...saved.detectiveCompletedRoutes}:{tech:[],education:[],worktime:[],extreme:[]};detectiveResultLanguage=saved.detectiveResultLanguage==='en'?'en':'zh';detectiveTransferIndex=Number.isInteger(saved.detectiveTransferIndex)?saved.detectiveTransferIndex:-1;detectiveTransferAnswer=typeof saved.detectiveTransferAnswer==='string'?saved.detectiveTransferAnswer:'';$('detectiveIntro').hidden=detectiveIntroSeen||detectiveStarted;$('detectiveMapPanel').hidden=!detectiveIntroSeen||detectiveStarted;$('detectiveWorkspace').hidden=!detectiveStarted;renderDetective();persistPageState();return}if(saved?.view==='paragraph'&&saved.key==='causal'){const target=document.querySelector('[data-view="paragraph"][data-nav-key="causal"]');if(target)target.click();paragraphQaIndex=Math.min(Number(saved.paragraphQaIndex||0),paragraphQaItems.length);paragraphSelections=Array.isArray(saved.paragraphSelections)?saved.paragraphSelections:[];paragraphAnswers=Array.isArray(saved.paragraphAnswers)?saved.paragraphAnswers:[];paragraphStarted=Boolean(saved.paragraphStarted);paragraphViewStarted=Boolean(saved.paragraphViewStarted);paragraphEnglishIndex=Math.min(Number(saved.paragraphEnglishIndex||0),paragraphEnglishItems.length-1);paragraphEnglishAnswers=Array.isArray(saved.paragraphEnglishAnswers)?saved.paragraphEnglishAnswers:[];paragraphFinished=Boolean(saved.paragraphFinished);renderParagraph();persistPageState();return}restorePageState()};
+    const restoreSelectedParagraphState=()=>{const saved=readPageState();if(saved?.view==='paragraph'&&saved.key==='detective'){const target=document.querySelector('[data-view="paragraph"][data-nav-key="detective"]');if(target)target.click();detectiveIntroSeen=Boolean(saved.detectiveIntroSeen);detectiveCaseKey=saved.detectiveCaseKey&&detectiveCaseConfigs[saved.detectiveCaseKey]?saved.detectiveCaseKey:'tech';detectiveRouteKey=saved.detectiveRouteKey||'';detectiveStep=Number(saved.detectiveStep||0);detectivePath=Array.isArray(saved.detectivePath)&&saved.detectivePath.length?saved.detectivePath:[...detectiveCurrentCase().prefix];detectiveSelected=Array.isArray(saved.detectiveSelected)?saved.detectiveSelected:[];detectiveStarted=Boolean(saved.detectiveStarted);detectiveCompleted=Boolean(saved.detectiveCompleted);detectiveCompletedRoutes=saved.detectiveCompletedRoutes&&typeof saved.detectiveCompletedRoutes==='object'?{tech:[],education:[],worktime:[],extreme:[],globalization:[],urbanization:[],advertising:[],resources:[],growth:[],environment:[],...saved.detectiveCompletedRoutes}:{tech:[],education:[],worktime:[],extreme:[],globalization:[],urbanization:[],advertising:[],resources:[],growth:[],environment:[]};detectiveResultLanguage=saved.detectiveResultLanguage==='en'?'en':'zh';detectiveTransferIndex=Number.isInteger(saved.detectiveTransferIndex)?saved.detectiveTransferIndex:-1;detectiveTransferAnswer=typeof saved.detectiveTransferAnswer==='string'?saved.detectiveTransferAnswer:'';$('detectiveIntro').hidden=detectiveIntroSeen||detectiveStarted;$('detectiveMapPanel').hidden=!detectiveIntroSeen||detectiveStarted;$('detectiveWorkspace').hidden=!detectiveStarted;renderDetective();persistPageState();return}if(saved?.view==='paragraph'&&saved.key==='causal'){const target=document.querySelector('[data-view="paragraph"][data-nav-key="causal"]');if(target)target.click();paragraphQaIndex=Math.min(Number(saved.paragraphQaIndex||0),paragraphQaItems.length);paragraphSelections=Array.isArray(saved.paragraphSelections)?saved.paragraphSelections:[];paragraphAnswers=Array.isArray(saved.paragraphAnswers)?saved.paragraphAnswers:[];paragraphStarted=Boolean(saved.paragraphStarted);paragraphViewStarted=Boolean(saved.paragraphViewStarted);paragraphEnglishIndex=Math.min(Number(saved.paragraphEnglishIndex||0),paragraphEnglishItems.length-1);paragraphEnglishAnswers=Array.isArray(saved.paragraphEnglishAnswers)?saved.paragraphEnglishAnswers:[];paragraphFinished=Boolean(saved.paragraphFinished);renderParagraph();persistPageState();return}restorePageState()};
     restoreSelectedParagraphState();
   </script>
 
 
-</body><div id="codex-browser-sidebar-comments-root" style="position: fixed; inset: 0px; pointer-events: none; z-index: 2147483647;"></div></html>
+</body><div id="codex-agent-overlay-root" data-codex-agent-overlay-root="true"></div></html>
